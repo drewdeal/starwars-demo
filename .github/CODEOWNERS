@@ -1,0 +1,4 @@
+# VSM Step 4 (vsm:4-executable-spec).
+# Gherkin in /acceptance/ is the human-owned acceptance boundary for Issue #10.
+# Agentic coding may execute these specs. Edits require Drew's review.
+/acceptance/ @drewdeal
