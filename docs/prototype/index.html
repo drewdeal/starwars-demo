@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <title>Datapad prototype — Profile and Search</title>
+  <style>
+    :root {
+      --bg: #0b1016;
+      --device: #141c27;
+      --inset: #101820;
+      --selected: #3a2e16;
+      --button: #1b2734;
+      --line: #2c3d50;
+      --line-strong: #8ea4bb;
+      --text: #f3f6f9;
+      --dim: #c5d2e0;
+      --amber: #f2c56b;
+      --amber-ink: #f8e7c4;
+      --value: #b7ebe3;
+      --missing: #d5e0ea;
+      --badge: #1c2836;
+      --in-film: #2a2418;
+      --focus: #f2c56b;
+      --space: 12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { font-size: 100%; }
+
+    body {
+      margin: 0;
+      padding: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 1rem;
+      line-height: 1.45;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    :focus { outline: none; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      z-index: 5;
+      transform: translateY(-150%);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 16px;
+      background: var(--amber);
+      color: #1a1408;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+
+    .skip:focus,
+    .skip:focus-visible {
+      transform: none;
+      outline: 3px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      min-width: 0;
+    }
+
+    .switcher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin-bottom: 8px;
+      padding: 8px;
+      background: #10151c;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      min-width: 0;
+    }
+
+    .switcher-label {
+      margin: 0;
+      font-size: 0.875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .switcher-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .switcher button {
+      min-height: 44px;
+      padding: 8px 12px;
+      flex: 1 1 9rem;
+      max-width: 100%;
+      background: var(--button);
+      color: var(--text);
+      border: 2px solid #3d5168;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.875rem;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+
+    .switcher button.is-active {
+      background: var(--selected);
+      color: var(--amber-ink);
+      border-color: var(--amber);
+    }
+
+    .switcher button:hover { background: #243244; }
+    .switcher button.is-active:hover { background: var(--selected); }
+
+    .switcher-note {
+      margin: 0;
+      flex: 1 1 180px;
+      min-width: 0;
+      font-size: 0.875rem;
+      color: var(--dim);
+    }
+
+    .device {
+      background: var(--device);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      min-width: 0;
+    }
+
+    .mast {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 16px;
+      padding: 14px 14px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 0.875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    h1, h2, h3 { margin: 0; font-weight: 650; line-height: 1.2; overflow-wrap: anywhere; }
+
+    h1 { font-size: clamp(1.5rem, 1rem + 2vw, 2rem); }
+
+    .tagline {
+      margin: 0;
+      color: var(--dim);
+      font-size: 0.875rem;
+    }
+
+    .layout {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    aside, main { min-width: 0; }
+
+    aside { padding: 12px 12px 8px; }
+
+    form[role="search"] {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    label {
+      font-size: 0.875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    input[type="search"] {
+      width: 100%;
+      min-height: 48px;
+      padding: 8px 12px;
+      background: var(--inset);
+      color: var(--text);
+      border: 1px solid #3d5168;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 1rem;
+    }
+
+    input[type="search"]::placeholder { color: var(--dim); opacity: 1; }
+
+    input[type="search"]::-webkit-search-cancel-button,
+    input[type="search"]::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .status {
+      margin: 8px 0;
+      color: var(--dim);
+      font-size: 0.875rem;
+      overflow-wrap: anywhere;
+    }
+
+    .status.is-empty {
+      margin: 8px 0 12px;
+      padding: 14px;
+      background: var(--button);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+
+    .rows {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-height: 240px;
+      overflow: auto;
+    }
+
+    .row {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      background: transparent;
+      color: var(--text);
+      border: 0;
+      border-left: 4px solid transparent;
+      border-radius: 8px;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .row:hover { background: var(--button); }
+
+    .row:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: -3px;
+    }
+
+    .row.is-selected {
+      background: var(--selected);
+      border-left-color: var(--amber);
+    }
+
+    .row.is-selected:hover { background: var(--selected); }
+
+    .mono {
+      width: 36px;
+      height: 36px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--badge);
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .row.is-selected .mono {
+      background: #2a2418;
+      color: var(--amber);
+    }
+
+    .row-text { min-width: 0; flex: 1; }
+
+    .row .name {
+      display: block;
+      font-weight: 650;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row.is-selected .name { color: var(--amber-ink); }
+
+    .row .sub {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--dim);
+    }
+
+    .sample-note {
+      margin: 8px 0 4px;
+      font-size: 0.875rem;
+      color: var(--dim);
+    }
+
+    main { padding: 14px; }
+
+    .who {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 2px solid var(--amber);
+      background: #2a2418;
+      color: var(--amber);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    h2 { font-size: clamp(1.5rem, 1rem + 1.6vw, 2.25rem); }
+
+    .identity {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .cell, .attr {
+      min-width: 0;
+      background: var(--inset);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .k {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      min-height: 28px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px dashed var(--line-strong);
+      background: var(--badge);
+      color: var(--missing);
+      font-size: 1rem;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .badge.is-known {
+      border-style: solid;
+      border-color: var(--amber);
+      background: var(--in-film);
+      color: var(--text);
+    }
+
+    .home-value {
+      display: inline;
+      font-size: 1.125rem;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+
+    .is-missing {
+      color: var(--missing);
+      border-bottom: 1px dashed var(--line-strong);
+      font-weight: 600;
+    }
+
+    section { margin-top: 16px; }
+
+    h3 {
+      font-size: 0.875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .hint, .deferred {
+      margin: 6px 0 0;
+      font-size: 0.875rem;
+      color: var(--dim);
+      overflow-wrap: anywhere;
+    }
+
+    .attrs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .v {
+      font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--value);
+      overflow-wrap: anywhere;
+    }
+
+    .v.is-missing { color: var(--missing); }
+
+    .u {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 0.875rem;
+      color: var(--dim);
+    }
+
+    .films {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 8px 0 0;
+      padding: 0;
+    }
+
+    .film {
+      min-width: 0;
+      padding: 8px 6px;
+      text-align: center;
+      background: var(--inset);
+      border: 2px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .film.is-in {
+      background: var(--in-film);
+      border-color: var(--amber);
+    }
+
+    .num {
+      display: block;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--dim);
+    }
+
+    .film.is-in .num { color: var(--amber); }
+
+    .film .title {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.875rem;
+      line-height: 1.25;
+      color: var(--text);
+      overflow-wrap: break-word;
+    }
+
+    .flag {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.875rem;
+      color: var(--dim);
+    }
+
+    .film.is-in .flag { color: var(--amber); }
+
+    .deferred {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .empty-profile h2 { font-size: clamp(1.35rem, 1rem + 1vw, 1.75rem); }
+
+    .empty-profile p {
+      margin: 10px 0 0;
+      color: var(--dim);
+      max-width: 40rem;
+    }
+
+    @media (min-width: 768px) {
+      html, body { height: 100%; }
+
+      body {
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .page {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .device {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .layout {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+      }
+
+      aside {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        border-right: 1px solid var(--line);
+      }
+
+      .rows {
+        flex: 1;
+        max-height: none;
+        min-height: 0;
+      }
+
+      main {
+        min-height: 0;
+        overflow: auto;
+      }
+
+      .attrs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1100px) {
+      .attrs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .films { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#character-search">Skip to search</a>
+  <div class="page">
+    <nav class="switcher" aria-label="Prototype state switcher">
+      <p class="switcher-label">Prototype state</p>
+      <div class="switcher-actions">
+        <button type="button" data-preset="full" aria-pressed="true">Full list</button>
+        <button type="button" data-preset="sky" aria-pressed="false">Filtered (“sky”)</button>
+        <button type="button" data-preset="grogu" aria-pressed="false">No matches (“grogu”)</button>
+      </div>
+      <p class="switcher-note">Review control for this disposable sample.</p>
+    </nav>
+
+    <div class="device">
+      <header class="mast">
+        <div>
+          <p class="eyebrow">Star Wars</p>
+          <h1>Datapad</h1>
+        </div>
+        <p class="tagline">Who they are, in one glance</p>
+      </header>
+
+      <div class="layout">
+        <aside aria-label="Characters">
+          <form id="search-form" role="search">
+            <label for="character-search">Search characters</label>
+            <input id="character-search" type="search" placeholder="A few letters of a name" autocomplete="off" enterkeyhint="search" spellcheck="false">
+          </form>
+          <div id="result-status" class="status" aria-live="polite" aria-atomic="true"></div>
+          <ul id="character-list" class="rows"></ul>
+          <p class="sample-note">12-person sample from SWAPI. The live list is 82.</p>
+        </aside>
+        <main id="profile" aria-label="Character profile"></main>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Sample copied from swapi.info on 2026-12-12. Empty species arrays and the
+       strings unknown, n/a, none, and 1,358 are the payload as returned. */
+    const FILMS = [
+      { id: 1, numeral: "I", title: "The Phantom Menace" },
+      { id: 2, numeral: "II", title: "Attack of the Clones" },
+      { id: 3, numeral: "III", title: "Revenge of the Sith" },
+      { id: 4, numeral: "IV", title: "A New Hope" },
+      { id: 5, numeral: "V", title: "The Empire Strikes Back" },
+      { id: 6, numeral: "VI", title: "Return of the Jedi" }
+    ];
+
+    const PEOPLE = [
+      { id: "luke", name: "Luke Skywalker", height: "172", mass: "77", hair: "blond", skin: "fair", eyes: "blue", birth: "19BBY", gender: "male", species: [], homeworld: "Tatooine", films: [3, 4, 5, 6] },
+      { id: "anakin", name: "Anakin Skywalker", height: "188", mass: "84", hair: "blond", skin: "fair", eyes: "blue", birth: "41.9BBY", gender: "male", species: [], homeworld: "Tatooine", films: [1, 2, 3] },
+      { id: "leia", name: "Leia Organa", height: "150", mass: "49", hair: "brown", skin: "light", eyes: "brown", birth: "19BBY", gender: "female", species: [], homeworld: "Alderaan", films: [3, 4, 5, 6] },
+      { id: "han", name: "Han Solo", height: "180", mass: "80", hair: "brown", skin: "fair", eyes: "brown", birth: "29BBY", gender: "male", species: [], homeworld: "Corellia", films: [4, 5, 6] },
+      { id: "obi", name: "Obi-Wan Kenobi", height: "182", mass: "77", hair: "auburn, white", skin: "fair", eyes: "blue-gray", birth: "57BBY", gender: "male", species: [], homeworld: "Stewjon", films: [1, 2, 3, 4, 5, 6] },
+      { id: "chewie", name: "Chewbacca", height: "228", mass: "112", hair: "brown", skin: "unknown", eyes: "blue", birth: "200BBY", gender: "male", species: ["Wookie"], homeworld: "Kashyyyk", films: [3, 4, 5, 6] },
+      { id: "vader", name: "Darth Vader", height: "202", mass: "136", hair: "none", skin: "white", eyes: "yellow", birth: "41.9BBY", gender: "male", species: [], homeworld: "Tatooine", films: [3, 4, 5, 6] },
+      { id: "boba", name: "Boba Fett", height: "183", mass: "78.2", hair: "black", skin: "fair", eyes: "brown", birth: "31.5BBY", gender: "male", species: [], homeworld: "Kamino", films: [2, 5, 6] },
+      { id: "yoda", name: "Yoda", height: "66", mass: "17", hair: "white", skin: "green", eyes: "brown", birth: "896BBY", gender: "male", species: ["Yoda's species"], homeworld: "unknown", films: [1, 2, 3, 5, 6] },
+      { id: "c3po", name: "C-3PO", height: "167", mass: "75", hair: "n/a", skin: "gold", eyes: "yellow", birth: "112BBY", gender: "n/a", species: ["Droid"], homeworld: "Tatooine", films: [1, 2, 3, 4, 5, 6] },
+      { id: "r2", name: "R2-D2", height: "96", mass: "32", hair: "n/a", skin: "white, blue", eyes: "red", birth: "33BBY", gender: "n/a", species: ["Droid"], homeworld: "Naboo", films: [1, 2, 3, 4, 5, 6] },
+      { id: "jabba", name: "Jabba Desilijic Tiure", height: "175", mass: "1,358", hair: "n/a", skin: "green-tan, brown", eyes: "orange", birth: "600BBY", gender: "hermaphrodite", species: ["Hutt"], homeworld: "Nal Hutta", films: [1, 4, 6] }
+    ];
+
+    const state = {
+      query: "",
+      selectedId: "luke",
+      listScroll: "selected"
+    };
+
+    const input = document.getElementById("character-search");
+    const list = document.getElementById("character-list");
+    const status = document.getElementById("result-status");
+    const profile = document.getElementById("profile");
+    const form = document.getElementById("search-form");
+
+    function esc(value) {
+      return String(value).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function isMissing(value) {
+      const token = String(value).trim().toLowerCase();
+      return token === "" || token === "unknown" || token === "n/a" || token === "none";
+    }
+
+    function monogram(name) {
+      if (name.startsWith("C-3PO")) return "C3";
+      if (name.startsWith("R2-D2")) return "R2";
+      const parts = name.split(/\s+/);
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function matches() {
+      const query = state.query.trim().toLowerCase();
+      return PEOPLE
+        .filter((person) => !query || person.name.toLowerCase().includes(query))
+        .sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    function presetFromQuery(query) {
+      const token = query.trim().toLowerCase();
+      if (token === "") return "full";
+      if (token === "sky") return "sky";
+      if (token === "grogu") return "grogu";
+      return "";
+    }
+
+    function statusText(query, found) {
+      const q = query.trim();
+      if (!q) return found.length + " characters";
+      if (found.length === 0) {
+        return "No characters match “" + q + "”. Try a few letters of a name from the six-film sample, such as sky or fett.";
+      }
+      const noun = found.length === 1 ? "character matches" : "characters match";
+      return found.length + " " + noun + " “" + q + "”";
+    }
+
+    function measure(value, unit) {
+      if (isMissing(value)) {
+        return '<span class="v is-missing" data-raw="' + esc(value) + '">' + esc(value) + "</span>";
+      }
+      return '<span class="v" data-raw="' + esc(value) + '">' + esc(value) + '</span> <span class="u">' + unit + "</span>";
+    }
+
+    function field(label, key, html) {
+      return '<div class="attr"><span class="k">' + label + '</span><span data-field="' + key + '">' + html + "</span></div>";
+    }
+
+    function renderSwitcher() {
+      const active = presetFromQuery(state.query);
+      document.querySelectorAll("[data-preset]").forEach((button) => {
+        const on = button.dataset.preset === active;
+        button.setAttribute("aria-pressed", on ? "true" : "false");
+        button.classList.toggle("is-active", on);
+      });
+    }
+
+    function revealInList(button) {
+      const top = button.offsetTop;
+      const bottom = top + button.offsetHeight;
+      if (top < list.scrollTop) list.scrollTop = top;
+      else if (bottom > list.scrollTop + list.clientHeight) {
+        list.scrollTop = bottom - list.clientHeight;
+      }
+    }
+
+    function renderList(found) {
+      const previousFocus = document.activeElement && document.activeElement.dataset
+        ? document.activeElement.dataset.id
+        : "";
+      const previousScroll = list.scrollTop;
+      const items = found.map((person) => {
+        const selected = person.id === state.selectedId;
+        return (
+          "<li><button type=\"button\" class=\"row" + (selected ? " is-selected" : "") +
+          "\" data-id=\"" + person.id + "\" aria-label=\"" + esc(person.name) +
+          "\" aria-current=\"" + (selected ? "true" : "false") + "\">" +
+          "<span class=\"mono\" aria-hidden=\"true\">" + esc(monogram(person.name)) + "</span>" +
+          "<span class=\"row-text\"><span class=\"name\">" + esc(person.name) +
+          "</span><span class=\"sub\">" + esc(person.homeworld) + "</span></span></button></li>"
+        );
+      }).join("");
+      list.innerHTML = items;
+      const focusTarget = previousFocus && list.querySelector('[data-id="' + CSS.escape(previousFocus) + '"]');
+      if (focusTarget) focusTarget.focus({ preventScroll: true });
+      if (state.listScroll === "top") list.scrollTop = 0;
+      else if (state.listScroll === "selected") {
+        const selected = list.querySelector(".is-selected");
+        if (selected) revealInList(selected);
+      } else {
+        list.scrollTop = previousScroll;
+      }
+    }
+
+    function renderStatus(found) {
+      const text = statusText(state.query, found);
+      status.textContent = text;
+      status.classList.toggle("is-empty", state.query.trim() !== "" && found.length === 0);
+    }
+
+    function renderProfile() {
+      const person = PEOPLE.find((item) => item.id === state.selectedId);
+      if (!person) {
+        profile.innerHTML =
+          '<div class="empty-profile"><h2>No character selected</h2>' +
+          "<p>Choose a name from the list to scan attributes, species, and homeworld.</p></div>";
+        return;
+      }
+      const speciesKnown = person.species.length > 0;
+      const speciesText = speciesKnown ? person.species.join(", ") : "Unknown";
+      const homeMissing = isMissing(person.homeworld);
+      const films = FILMS.map((film) => {
+        const appears = person.films.includes(film.id);
+        return (
+          '<li class="film ' + (appears ? "is-in" : "is-out") + '" data-episode="' + film.id +
+          '" data-appears="' + (appears ? "true" : "false") + '">' +
+          '<span class="num">' + film.numeral + "</span>" +
+          '<span class="title">' + esc(film.title) + "</span>" +
+          '<span class="flag">' + (appears ? "Appears" : "Absent") + "</span></li>"
+        );
+      }).join("");
+
+      profile.innerHTML =
+        '<div class="who"><div class="avatar" aria-hidden="true">' + esc(monogram(person.name)) +
+        "</div><h2>" + esc(person.name) + "</h2></div>" +
+        '<div class="identity">' +
+        '<div class="cell"><span class="k">Species</span><span class="badge' +
+        (speciesKnown ? " is-known" : "") + '" data-field="species">' + esc(speciesText) + "</span></div>" +
+        '<div class="cell"><span class="k">Homeworld</span><span class="home-value' +
+        (homeMissing ? " is-missing" : "") + '" data-field="homeworld">' + esc(person.homeworld) + "</span></div>" +
+        "</div>" +
+        '<section aria-labelledby="attr-heading"><h3 id="attr-heading">Attributes</h3>' +
+        '<div class="attrs">' +
+        field("Height", "height", measure(person.height, "cm")) +
+        field("Mass", "mass", measure(person.mass, "kg")) +
+        field("Birth year", "birth", '<span class="v">' + esc(person.birth) + "</span>") +
+        field("Gender", "gender", isMissing(person.gender)
+          ? '<span class="v is-missing">' + esc(person.gender) + "</span>"
+          : '<span class="v">' + esc(person.gender) + "</span>") +
+        field("Hair", "hair", isMissing(person.hair)
+          ? '<span class="v is-missing">' + esc(person.hair) + "</span>"
+          : '<span class="v">' + esc(person.hair) + "</span>") +
+        field("Skin", "skin", isMissing(person.skin)
+          ? '<span class="v is-missing">' + esc(person.skin) + "</span>"
+          : '<span class="v">' + esc(person.skin) + "</span>") +
+        field("Eyes", "eyes", isMissing(person.eyes)
+          ? '<span class="v is-missing">' + esc(person.eyes) + "</span>"
+          : '<span class="v">' + esc(person.eyes) + "</span>") +
+        "</div></section>" +
+        '<section aria-labelledby="films-heading"><h3 id="films-heading">Films</h3>' +
+        '<p class="hint">Episode order, I through VI. Amber edge: appears. Plain edge: absent.</p>' +
+        '<ol class="films">' + films + "</ol></section>" +
+        '<p class="deferred">Craft and fleet stay out of this pass so the card stays scannable.</p>';
+    }
+
+    function render() {
+      const found = matches();
+      if (state.selectedId && !found.some((person) => person.id === state.selectedId)) {
+        state.selectedId = null;
+      }
+      renderSwitcher();
+      renderStatus(found);
+      renderList(found);
+      renderProfile();
+    }
+
+    function applyPreset(name) {
+      if (name === "full") {
+        state.query = "";
+        state.selectedId = "luke";
+        state.listScroll = "selected";
+      } else if (name === "sky") {
+        state.query = "sky";
+        state.selectedId = "luke";
+        state.listScroll = "selected";
+      } else {
+        state.query = "grogu";
+        state.selectedId = null;
+        state.listScroll = "top";
+      }
+      input.value = state.query;
+      render();
+    }
+
+    document.querySelectorAll("[data-preset]").forEach((button) => {
+      button.addEventListener("click", () => applyPreset(button.dataset.preset));
+    });
+
+    input.addEventListener("input", () => {
+      state.query = input.value;
+      state.listScroll = "top";
+      render();
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const first = list.querySelector("button");
+      if (first) first.focus();
+    });
+
+    list.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-id]");
+      if (!button) return;
+      state.selectedId = button.dataset.id;
+      state.listScroll = "keep";
+      render();
+    });
+
+    list.addEventListener("keydown", (event) => {
+      const keys = ["ArrowDown", "ArrowUp", "Home", "End"];
+      if (!keys.includes(event.key)) return;
+      const buttons = [...list.querySelectorAll("button")];
+      const index = buttons.indexOf(document.activeElement);
+      if (index < 0) return;
+      event.preventDefault();
+      let next = index;
+      if (event.key === "ArrowDown") next = Math.min(index + 1, buttons.length - 1);
+      if (event.key === "ArrowUp") next = Math.max(index - 1, 0);
+      if (event.key === "Home") next = 0;
+      if (event.key === "End") next = buttons.length - 1;
+      buttons[next].focus({ preventScroll: true });
+      revealInList(buttons[next]);
+    });
+
+    render();
+  </script>
+</body>
+</html>

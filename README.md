@@ -24,3 +24,18 @@ Step 1 (`vsm:1-clarify`) records why the datapad is worth building, what a time-
 - [Feasible — MVP boundaries and image options](docs/clarify/02-feasible.md) ([Issue #2](https://github.com/drewdeal/starwars-demo/issues/2))
 - [Usable — persona and demand](docs/clarify/03-usable.md) ([Issue #3](https://github.com/drewdeal/starwars-demo/issues/3))
 - [MVP features for the end user](docs/mvp-features.md)
+
+## Prototype — Step 3: Rapid Prototyping
+
+Step 3 (`vsm:3-prototype`) is a disposable plain-HTML datapad for the first locked slice: At-a-Glance Profile ([Issue #6](https://github.com/drewdeal/starwars-demo/issues/6)) and Instant Search ([Issue #5](https://github.com/drewdeal/starwars-demo/issues/5)).
+
+- [Open the prototype](docs/prototype/index.html)
+- [Step 3 notes, feedback questions, and human sign-off](docs/prototype/README.md)
+- Open pull requests publish a live preview at `https://drewdeal.github.io/starwars-demo/pr-<N>/prototype/` before merge.
+- After merge to `main`: <https://drewdeal.github.io/starwars-demo/prototype/>
+
+GitHub Actions Pages publishes `docs/` from [`.github/workflows/pages.yml`](.github/workflows/pages.yml). An open pull request is deployed at `/pr-<N>/prototype/` so the preview is clickable before merge. A push to `main`, a manual run, or a closed pull request republishes `main`. In **Repo Settings → Pages**, set the source to **GitHub Actions** if it is not already, and allow PR branches on the `github-pages` environment.
+
+## Definition of Done
+
+Responsive web bar for datapad UI — layout, accessibility, data states, craft, and the human merge gate: [docs/definition-of-done.md](docs/definition-of-done.md).
