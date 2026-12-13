@@ -1,0 +1,1683 @@
+{
+  "people": [
+    {
+      "name": "Luke Skywalker",
+      "height": "172",
+      "mass": "77",
+      "hair": "blond",
+      "skin": "fair",
+      "eyes": "blue",
+      "birth": "19BBY",
+      "gender": "male",
+      "homeworld": "Tatooine",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/1",
+        "https://swapi.info/api/films/2",
+        "https://swapi.info/api/films/3",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [
+        "X-wing",
+        "Imperial shuttle"
+      ],
+      "vehicles": [
+        "Snowspeeder",
+        "Imperial Speeder Bike"
+      ]
+    },
+    {
+      "name": "C-3PO",
+      "height": "167",
+      "mass": "75",
+      "hair": "n/a",
+      "skin": "gold",
+      "eyes": "yellow",
+      "birth": "112BBY",
+      "gender": "n/a",
+      "homeworld": "Tatooine",
+      "species": [
+        "Droid"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/1",
+        "https://swapi.info/api/films/2",
+        "https://swapi.info/api/films/3",
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "R2-D2",
+      "height": "96",
+      "mass": "32",
+      "hair": "n/a",
+      "skin": "white, blue",
+      "eyes": "red",
+      "birth": "33BBY",
+      "gender": "n/a",
+      "homeworld": "Naboo",
+      "species": [
+        "Droid"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/1",
+        "https://swapi.info/api/films/2",
+        "https://swapi.info/api/films/3",
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Darth Vader",
+      "height": "202",
+      "mass": "136",
+      "hair": "none",
+      "skin": "white",
+      "eyes": "yellow",
+      "birth": "41.9BBY",
+      "gender": "male",
+      "homeworld": "Tatooine",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/1",
+        "https://swapi.info/api/films/2",
+        "https://swapi.info/api/films/3",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [
+        "TIE Advanced x1"
+      ],
+      "vehicles": []
+    },
+    {
+      "name": "Leia Organa",
+      "height": "150",
+      "mass": "49",
+      "hair": "brown",
+      "skin": "light",
+      "eyes": "brown",
+      "birth": "19BBY",
+      "gender": "female",
+      "homeworld": "Alderaan",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/1",
+        "https://swapi.info/api/films/2",
+        "https://swapi.info/api/films/3",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": [
+        "Imperial Speeder Bike"
+      ]
+    },
+    {
+      "name": "Owen Lars",
+      "height": "178",
+      "mass": "120",
+      "hair": "brown, grey",
+      "skin": "light",
+      "eyes": "blue",
+      "birth": "52BBY",
+      "gender": "male",
+      "homeworld": "Tatooine",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/1",
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Beru Whitesun lars",
+      "height": "165",
+      "mass": "75",
+      "hair": "brown",
+      "skin": "light",
+      "eyes": "blue",
+      "birth": "47BBY",
+      "gender": "female",
+      "homeworld": "Tatooine",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/1",
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "R5-D4",
+      "height": "97",
+      "mass": "32",
+      "hair": "n/a",
+      "skin": "white, red",
+      "eyes": "red",
+      "birth": "unknown",
+      "gender": "n/a",
+      "homeworld": "Tatooine",
+      "species": [
+        "Droid"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/1"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Biggs Darklighter",
+      "height": "183",
+      "mass": "84",
+      "hair": "black",
+      "skin": "light",
+      "eyes": "brown",
+      "birth": "24BBY",
+      "gender": "male",
+      "homeworld": "Tatooine",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/1"
+      ],
+      "starships": [
+        "X-wing"
+      ],
+      "vehicles": []
+    },
+    {
+      "name": "Obi-Wan Kenobi",
+      "height": "182",
+      "mass": "77",
+      "hair": "auburn, white",
+      "skin": "fair",
+      "eyes": "blue-gray",
+      "birth": "57BBY",
+      "gender": "male",
+      "homeworld": "Stewjon",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/1",
+        "https://swapi.info/api/films/2",
+        "https://swapi.info/api/films/3",
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [
+        "Jedi starfighter",
+        "Trade Federation cruiser",
+        "Naboo star skiff",
+        "Jedi Interceptor",
+        "Belbullab-22 starfighter"
+      ],
+      "vehicles": [
+        "Tribubble bongo"
+      ]
+    },
+    {
+      "name": "Anakin Skywalker",
+      "height": "188",
+      "mass": "84",
+      "hair": "blond",
+      "skin": "fair",
+      "eyes": "blue",
+      "birth": "41.9BBY",
+      "gender": "male",
+      "homeworld": "Tatooine",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [
+        "Naboo fighter",
+        "Trade Federation cruiser",
+        "Jedi Interceptor"
+      ],
+      "vehicles": [
+        "Zephyr-G swoop bike",
+        "XJ-6 airspeeder"
+      ]
+    },
+    {
+      "name": "Wilhuff Tarkin",
+      "height": "180",
+      "mass": "unknown",
+      "hair": "auburn, grey",
+      "skin": "fair",
+      "eyes": "blue",
+      "birth": "64BBY",
+      "gender": "male",
+      "homeworld": "Eriadu",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/1",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Chewbacca",
+      "height": "228",
+      "mass": "112",
+      "hair": "brown",
+      "skin": "unknown",
+      "eyes": "blue",
+      "birth": "200BBY",
+      "gender": "male",
+      "homeworld": "Kashyyyk",
+      "species": [
+        "Wookie"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/1",
+        "https://swapi.info/api/films/2",
+        "https://swapi.info/api/films/3",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [
+        "Millennium Falcon",
+        "Imperial shuttle"
+      ],
+      "vehicles": [
+        "AT-ST"
+      ]
+    },
+    {
+      "name": "Han Solo",
+      "height": "180",
+      "mass": "80",
+      "hair": "brown",
+      "skin": "fair",
+      "eyes": "brown",
+      "birth": "29BBY",
+      "gender": "male",
+      "homeworld": "Corellia",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/1",
+        "https://swapi.info/api/films/2",
+        "https://swapi.info/api/films/3"
+      ],
+      "starships": [
+        "Millennium Falcon",
+        "Imperial shuttle"
+      ],
+      "vehicles": []
+    },
+    {
+      "name": "Greedo",
+      "height": "173",
+      "mass": "74",
+      "hair": "n/a",
+      "skin": "green",
+      "eyes": "black",
+      "birth": "44BBY",
+      "gender": "male",
+      "homeworld": "Rodia",
+      "species": [
+        "Rodian"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/1"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Jabba Desilijic Tiure",
+      "height": "175",
+      "mass": "1,358",
+      "hair": "n/a",
+      "skin": "green-tan, brown",
+      "eyes": "orange",
+      "birth": "600BBY",
+      "gender": "hermaphrodite",
+      "homeworld": "Nal Hutta",
+      "species": [
+        "Hutt"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/1",
+        "https://swapi.info/api/films/3",
+        "https://swapi.info/api/films/4"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Wedge Antilles",
+      "height": "170",
+      "mass": "77",
+      "hair": "brown",
+      "skin": "fair",
+      "eyes": "hazel",
+      "birth": "21BBY",
+      "gender": "male",
+      "homeworld": "Corellia",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/1",
+        "https://swapi.info/api/films/2",
+        "https://swapi.info/api/films/3"
+      ],
+      "starships": [
+        "X-wing"
+      ],
+      "vehicles": [
+        "Snowspeeder"
+      ]
+    },
+    {
+      "name": "Jek Tono Porkins",
+      "height": "180",
+      "mass": "110",
+      "hair": "brown",
+      "skin": "fair",
+      "eyes": "blue",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Bestine IV",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/1"
+      ],
+      "starships": [
+        "X-wing"
+      ],
+      "vehicles": []
+    },
+    {
+      "name": "Yoda",
+      "height": "66",
+      "mass": "17",
+      "hair": "white",
+      "skin": "green",
+      "eyes": "brown",
+      "birth": "896BBY",
+      "gender": "male",
+      "homeworld": "unknown",
+      "species": [
+        "Yoda's species"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/2",
+        "https://swapi.info/api/films/3",
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Palpatine",
+      "height": "170",
+      "mass": "75",
+      "hair": "grey",
+      "skin": "pale",
+      "eyes": "yellow",
+      "birth": "82BBY",
+      "gender": "male",
+      "homeworld": "Naboo",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/2",
+        "https://swapi.info/api/films/3",
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Boba Fett",
+      "height": "183",
+      "mass": "78.2",
+      "hair": "black",
+      "skin": "fair",
+      "eyes": "brown",
+      "birth": "31.5BBY",
+      "gender": "male",
+      "homeworld": "Kamino",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/2",
+        "https://swapi.info/api/films/3",
+        "https://swapi.info/api/films/5"
+      ],
+      "starships": [
+        "Slave 1"
+      ],
+      "vehicles": []
+    },
+    {
+      "name": "IG-88",
+      "height": "200",
+      "mass": "140",
+      "hair": "none",
+      "skin": "metal",
+      "eyes": "red",
+      "birth": "15BBY",
+      "gender": "none",
+      "homeworld": "unknown",
+      "species": [
+        "Droid"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/2"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Bossk",
+      "height": "190",
+      "mass": "113",
+      "hair": "none",
+      "skin": "green",
+      "eyes": "red",
+      "birth": "53BBY",
+      "gender": "male",
+      "homeworld": "Trandosha",
+      "species": [
+        "Trandoshan"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/2"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Lando Calrissian",
+      "height": "177",
+      "mass": "79",
+      "hair": "black",
+      "skin": "dark",
+      "eyes": "brown",
+      "birth": "31BBY",
+      "gender": "male",
+      "homeworld": "Socorro",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/2",
+        "https://swapi.info/api/films/3"
+      ],
+      "starships": [
+        "Millennium Falcon"
+      ],
+      "vehicles": []
+    },
+    {
+      "name": "Lobot",
+      "height": "175",
+      "mass": "79",
+      "hair": "none",
+      "skin": "light",
+      "eyes": "blue",
+      "birth": "37BBY",
+      "gender": "male",
+      "homeworld": "Bespin",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/2"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Ackbar",
+      "height": "180",
+      "mass": "83",
+      "hair": "none",
+      "skin": "brown mottle",
+      "eyes": "orange",
+      "birth": "41BBY",
+      "gender": "male",
+      "homeworld": "Mon Cala",
+      "species": [
+        "Mon Calamari"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/3"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Mon Mothma",
+      "height": "150",
+      "mass": "unknown",
+      "hair": "auburn",
+      "skin": "fair",
+      "eyes": "blue",
+      "birth": "48BBY",
+      "gender": "female",
+      "homeworld": "Chandrila",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/3"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Arvel Crynyd",
+      "height": "unknown",
+      "mass": "unknown",
+      "hair": "brown",
+      "skin": "fair",
+      "eyes": "brown",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "unknown",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/3"
+      ],
+      "starships": [
+        "A-wing"
+      ],
+      "vehicles": []
+    },
+    {
+      "name": "Wicket Systri Warrick",
+      "height": "88",
+      "mass": "20",
+      "hair": "brown",
+      "skin": "brown",
+      "eyes": "brown",
+      "birth": "8BBY",
+      "gender": "male",
+      "homeworld": "Endor",
+      "species": [
+        "Ewok"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/3"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Nien Nunb",
+      "height": "160",
+      "mass": "68",
+      "hair": "none",
+      "skin": "grey",
+      "eyes": "black",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Sullust",
+      "species": [
+        "Sullustan"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/3"
+      ],
+      "starships": [
+        "Millennium Falcon"
+      ],
+      "vehicles": []
+    },
+    {
+      "name": "Qui-Gon Jinn",
+      "height": "193",
+      "mass": "89",
+      "hair": "brown",
+      "skin": "fair",
+      "eyes": "blue",
+      "birth": "92BBY",
+      "gender": "male",
+      "homeworld": "unknown",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/4"
+      ],
+      "starships": [],
+      "vehicles": [
+        "Tribubble bongo"
+      ]
+    },
+    {
+      "name": "Nute Gunray",
+      "height": "191",
+      "mass": "90",
+      "hair": "none",
+      "skin": "mottled green",
+      "eyes": "red",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Cato Neimoidia",
+      "species": [
+        "Neimodian"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Finis Valorum",
+      "height": "170",
+      "mass": "unknown",
+      "hair": "blond",
+      "skin": "fair",
+      "eyes": "blue",
+      "birth": "91BBY",
+      "gender": "male",
+      "homeworld": "Coruscant",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/4"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Padmé Amidala",
+      "height": "185",
+      "mass": "45",
+      "hair": "brown",
+      "skin": "light",
+      "eyes": "brown",
+      "birth": "46BBY",
+      "gender": "female",
+      "homeworld": "Naboo",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [
+        "Naboo fighter",
+        "H-type Nubian yacht",
+        "Naboo star skiff"
+      ],
+      "vehicles": []
+    },
+    {
+      "name": "Jar Jar Binks",
+      "height": "196",
+      "mass": "66",
+      "hair": "none",
+      "skin": "orange",
+      "eyes": "orange",
+      "birth": "52BBY",
+      "gender": "male",
+      "homeworld": "Naboo",
+      "species": [
+        "Gungan"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/5"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Roos Tarpals",
+      "height": "224",
+      "mass": "82",
+      "hair": "none",
+      "skin": "grey",
+      "eyes": "orange",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Naboo",
+      "species": [
+        "Gungan"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Rugor Nass",
+      "height": "206",
+      "mass": "unknown",
+      "hair": "none",
+      "skin": "green",
+      "eyes": "orange",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Naboo",
+      "species": [
+        "Gungan"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Ric Olié",
+      "height": "183",
+      "mass": "unknown",
+      "hair": "brown",
+      "skin": "fair",
+      "eyes": "blue",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Naboo",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/4"
+      ],
+      "starships": [
+        "Naboo Royal Starship"
+      ],
+      "vehicles": []
+    },
+    {
+      "name": "Watto",
+      "height": "137",
+      "mass": "unknown",
+      "hair": "black",
+      "skin": "blue, grey",
+      "eyes": "yellow",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Toydaria",
+      "species": [
+        "Toydarian"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/5"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Sebulba",
+      "height": "112",
+      "mass": "40",
+      "hair": "none",
+      "skin": "grey, red",
+      "eyes": "orange",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Malastare",
+      "species": [
+        "Dug"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Quarsh Panaka",
+      "height": "183",
+      "mass": "unknown",
+      "hair": "black",
+      "skin": "dark",
+      "eyes": "brown",
+      "birth": "62BBY",
+      "gender": "male",
+      "homeworld": "Naboo",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/4"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Shmi Skywalker",
+      "height": "163",
+      "mass": "unknown",
+      "hair": "black",
+      "skin": "fair",
+      "eyes": "brown",
+      "birth": "72BBY",
+      "gender": "female",
+      "homeworld": "Tatooine",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/5"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Darth Maul",
+      "height": "175",
+      "mass": "80",
+      "hair": "none",
+      "skin": "red",
+      "eyes": "yellow",
+      "birth": "54BBY",
+      "gender": "male",
+      "homeworld": "Dathomir",
+      "species": [
+        "Zabrak"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4"
+      ],
+      "starships": [
+        "Scimitar"
+      ],
+      "vehicles": [
+        "Sith speeder"
+      ]
+    },
+    {
+      "name": "Bib Fortuna",
+      "height": "180",
+      "mass": "unknown",
+      "hair": "none",
+      "skin": "pale",
+      "eyes": "pink",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Ryloth",
+      "species": [
+        "Twi'lek"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/3"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Ayla Secura",
+      "height": "178",
+      "mass": "55",
+      "hair": "none",
+      "skin": "blue",
+      "eyes": "hazel",
+      "birth": "48BBY",
+      "gender": "female",
+      "homeworld": "Ryloth",
+      "species": [
+        "Twi'lek"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Ratts Tyerel",
+      "height": "79",
+      "mass": "15",
+      "hair": "none",
+      "skin": "grey, blue",
+      "eyes": "unknown",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Aleen Minor",
+      "species": [
+        "Aleena"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Dud Bolt",
+      "height": "94",
+      "mass": "45",
+      "hair": "none",
+      "skin": "blue, grey",
+      "eyes": "yellow",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Vulpter",
+      "species": [
+        "Vulptereen"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Gasgano",
+      "height": "122",
+      "mass": "unknown",
+      "hair": "none",
+      "skin": "white, blue",
+      "eyes": "black",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Troiken",
+      "species": [
+        "Xexto"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Ben Quadinaros",
+      "height": "163",
+      "mass": "65",
+      "hair": "none",
+      "skin": "grey, green, yellow",
+      "eyes": "orange",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Tund",
+      "species": [
+        "Toong"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Mace Windu",
+      "height": "188",
+      "mass": "84",
+      "hair": "none",
+      "skin": "dark",
+      "eyes": "brown",
+      "birth": "72BBY",
+      "gender": "male",
+      "homeworld": "Haruun Kal",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Ki-Adi-Mundi",
+      "height": "198",
+      "mass": "82",
+      "hair": "white",
+      "skin": "pale",
+      "eyes": "yellow",
+      "birth": "92BBY",
+      "gender": "male",
+      "homeworld": "Cerea",
+      "species": [
+        "Cerean"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Kit Fisto",
+      "height": "196",
+      "mass": "87",
+      "hair": "none",
+      "skin": "green",
+      "eyes": "black",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Glee Anselm",
+      "species": [
+        "Nautolan"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Eeth Koth",
+      "height": "171",
+      "mass": "unknown",
+      "hair": "black",
+      "skin": "brown",
+      "eyes": "brown",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Iridonia",
+      "species": [
+        "Zabrak"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Adi Gallia",
+      "height": "184",
+      "mass": "50",
+      "hair": "none",
+      "skin": "dark",
+      "eyes": "blue",
+      "birth": "unknown",
+      "gender": "female",
+      "homeworld": "Coruscant",
+      "species": [
+        "Tholothian"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Saesee Tiin",
+      "height": "188",
+      "mass": "unknown",
+      "hair": "none",
+      "skin": "pale",
+      "eyes": "orange",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Iktotch",
+      "species": [
+        "Iktotchi"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Yarael Poof",
+      "height": "264",
+      "mass": "unknown",
+      "hair": "none",
+      "skin": "white",
+      "eyes": "yellow",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Quermia",
+      "species": [
+        "Quermian"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Plo Koon",
+      "height": "188",
+      "mass": "80",
+      "hair": "none",
+      "skin": "orange",
+      "eyes": "black",
+      "birth": "22BBY",
+      "gender": "male",
+      "homeworld": "Dorin",
+      "species": [
+        "Kel Dor"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [
+        "Jedi starfighter"
+      ],
+      "vehicles": []
+    },
+    {
+      "name": "Mas Amedda",
+      "height": "196",
+      "mass": "unknown",
+      "hair": "none",
+      "skin": "blue",
+      "eyes": "blue",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Champala",
+      "species": [
+        "Chagrian"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/4",
+        "https://swapi.info/api/films/5"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Gregar Typho",
+      "height": "185",
+      "mass": "85",
+      "hair": "black",
+      "skin": "dark",
+      "eyes": "brown",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Naboo",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/5"
+      ],
+      "starships": [
+        "Naboo fighter"
+      ],
+      "vehicles": []
+    },
+    {
+      "name": "Cordé",
+      "height": "157",
+      "mass": "unknown",
+      "hair": "brown",
+      "skin": "light",
+      "eyes": "brown",
+      "birth": "unknown",
+      "gender": "female",
+      "homeworld": "Naboo",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/5"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Cliegg Lars",
+      "height": "183",
+      "mass": "unknown",
+      "hair": "brown",
+      "skin": "fair",
+      "eyes": "blue",
+      "birth": "82BBY",
+      "gender": "male",
+      "homeworld": "Tatooine",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/5"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Poggle the Lesser",
+      "height": "183",
+      "mass": "80",
+      "hair": "none",
+      "skin": "green",
+      "eyes": "yellow",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Geonosis",
+      "species": [
+        "Geonosian"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Luminara Unduli",
+      "height": "170",
+      "mass": "56.2",
+      "hair": "black",
+      "skin": "yellow",
+      "eyes": "blue",
+      "birth": "58BBY",
+      "gender": "female",
+      "homeworld": "Mirial",
+      "species": [
+        "Mirialan"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Barriss Offee",
+      "height": "166",
+      "mass": "50",
+      "hair": "black",
+      "skin": "yellow",
+      "eyes": "blue",
+      "birth": "40BBY",
+      "gender": "female",
+      "homeworld": "Mirial",
+      "species": [
+        "Mirialan"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/5"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Dormé",
+      "height": "165",
+      "mass": "unknown",
+      "hair": "brown",
+      "skin": "light",
+      "eyes": "brown",
+      "birth": "unknown",
+      "gender": "female",
+      "homeworld": "Naboo",
+      "species": [
+        "Human"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/5"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Dooku",
+      "height": "193",
+      "mass": "80",
+      "hair": "white",
+      "skin": "fair",
+      "eyes": "brown",
+      "birth": "102BBY",
+      "gender": "male",
+      "homeworld": "Serenno",
+      "species": [
+        "Human"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": [
+        "Flitknot speeder"
+      ]
+    },
+    {
+      "name": "Bail Prestor Organa",
+      "height": "191",
+      "mass": "unknown",
+      "hair": "black",
+      "skin": "tan",
+      "eyes": "brown",
+      "birth": "67BBY",
+      "gender": "male",
+      "homeworld": "Alderaan",
+      "species": [
+        "Human"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Jango Fett",
+      "height": "183",
+      "mass": "79",
+      "hair": "black",
+      "skin": "tan",
+      "eyes": "brown",
+      "birth": "66BBY",
+      "gender": "male",
+      "homeworld": "Concord Dawn",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/5"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Zam Wesell",
+      "height": "168",
+      "mass": "55",
+      "hair": "blonde",
+      "skin": "fair, green, yellow",
+      "eyes": "yellow",
+      "birth": "unknown",
+      "gender": "female",
+      "homeworld": "Zolan",
+      "species": [
+        "Clawdite"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/5"
+      ],
+      "starships": [],
+      "vehicles": [
+        "Koro-2 Exodrive airspeeder"
+      ]
+    },
+    {
+      "name": "Dexter Jettster",
+      "height": "198",
+      "mass": "102",
+      "hair": "none",
+      "skin": "brown",
+      "eyes": "yellow",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Ojom",
+      "species": [
+        "Besalisk"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/5"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Lama Su",
+      "height": "229",
+      "mass": "88",
+      "hair": "none",
+      "skin": "grey",
+      "eyes": "black",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Kamino",
+      "species": [
+        "Kaminoan"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/5"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Taun We",
+      "height": "213",
+      "mass": "unknown",
+      "hair": "none",
+      "skin": "grey",
+      "eyes": "black",
+      "birth": "unknown",
+      "gender": "female",
+      "homeworld": "Kamino",
+      "species": [
+        "Kaminoan"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/5"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Jocasta Nu",
+      "height": "167",
+      "mass": "unknown",
+      "hair": "white",
+      "skin": "fair",
+      "eyes": "blue",
+      "birth": "unknown",
+      "gender": "female",
+      "homeworld": "Coruscant",
+      "species": [
+        "Human"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/5"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "R4-P17",
+      "height": "96",
+      "mass": "unknown",
+      "hair": "none",
+      "skin": "silver, red",
+      "eyes": "red, blue",
+      "birth": "unknown",
+      "gender": "female",
+      "homeworld": "unknown",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Wat Tambor",
+      "height": "193",
+      "mass": "48",
+      "hair": "none",
+      "skin": "green, grey",
+      "eyes": "unknown",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Skako",
+      "species": [
+        "Skakoan"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/5"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "San Hill",
+      "height": "191",
+      "mass": "unknown",
+      "hair": "none",
+      "skin": "grey",
+      "eyes": "gold",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Muunilinst",
+      "species": [
+        "Muun"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/5"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Shaak Ti",
+      "height": "178",
+      "mass": "57",
+      "hair": "none",
+      "skin": "red, blue, white",
+      "eyes": "black",
+      "birth": "unknown",
+      "gender": "female",
+      "homeworld": "Shili",
+      "species": [
+        "Togruta"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Grievous",
+      "height": "216",
+      "mass": "159",
+      "hair": "none",
+      "skin": "brown, white",
+      "eyes": "green, yellow",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Kalee",
+      "species": [
+        "Kaleesh"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [
+        "Belbullab-22 starfighter"
+      ],
+      "vehicles": [
+        "Tsmeu-6 personal wheel bike"
+      ]
+    },
+    {
+      "name": "Tarfful",
+      "height": "234",
+      "mass": "136",
+      "hair": "brown",
+      "skin": "brown",
+      "eyes": "blue",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Kashyyyk",
+      "species": [
+        "Wookie"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Raymus Antilles",
+      "height": "188",
+      "mass": "79",
+      "hair": "brown",
+      "skin": "light",
+      "eyes": "brown",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Alderaan",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/1",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Sly Moore",
+      "height": "178",
+      "mass": "48",
+      "hair": "none",
+      "skin": "pale",
+      "eyes": "white",
+      "birth": "unknown",
+      "gender": "female",
+      "homeworld": "Umbara",
+      "species": [],
+      "filmUrls": [
+        "https://swapi.info/api/films/5",
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    },
+    {
+      "name": "Tion Medon",
+      "height": "206",
+      "mass": "80",
+      "hair": "none",
+      "skin": "grey",
+      "eyes": "black",
+      "birth": "unknown",
+      "gender": "male",
+      "homeworld": "Utapau",
+      "species": [
+        "Pau'an"
+      ],
+      "filmUrls": [
+        "https://swapi.info/api/films/6"
+      ],
+      "starships": [],
+      "vehicles": []
+    }
+  ],
+  "films": [
+    {
+      "episodeId": 4,
+      "title": "A New Hope",
+      "url": "https://swapi.info/api/films/1"
+    },
+    {
+      "episodeId": 5,
+      "title": "The Empire Strikes Back",
+      "url": "https://swapi.info/api/films/2"
+    },
+    {
+      "episodeId": 6,
+      "title": "Return of the Jedi",
+      "url": "https://swapi.info/api/films/3"
+    },
+    {
+      "episodeId": 1,
+      "title": "The Phantom Menace",
+      "url": "https://swapi.info/api/films/4"
+    },
+    {
+      "episodeId": 2,
+      "title": "Attack of the Clones",
+      "url": "https://swapi.info/api/films/5"
+    },
+    {
+      "episodeId": 3,
+      "title": "Revenge of the Sith",
+      "url": "https://swapi.info/api/films/6"
+    }
+  ]
+}
