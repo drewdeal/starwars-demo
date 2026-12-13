@@ -31,9 +31,10 @@ Step 3 (`vsm:3-prototype`) is a disposable plain-HTML datapad for the first lock
 
 - [Open the prototype](docs/prototype/index.html)
 - [Step 3 notes, feedback questions, and human sign-off](docs/prototype/README.md)
-- Live preview, after merge to `main`: <https://drewdeal.github.io/starwars-demo/prototype/>
+- Open pull requests publish a live preview at `https://drewdeal.github.io/starwars-demo/pr-<N>/prototype/` before merge.
+- After merge to `main`: <https://drewdeal.github.io/starwars-demo/prototype/>
 
-GitHub Actions Pages is the standard preview for HTML under `docs/`. [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publishes that folder on every push to `main` (and from a manual run). `docs/index.html` redirects to `./prototype/` so the site root resolves. In **Repo Settings → Pages**, set the source to **GitHub Actions** if it is not already.
+GitHub Actions Pages publishes `docs/` from [`.github/workflows/pages.yml`](.github/workflows/pages.yml). An open pull request is deployed at `/pr-<N>/prototype/` so the preview is clickable before merge. A push to `main`, a manual run, or a closed pull request republishes `main`. In **Repo Settings → Pages**, set the source to **GitHub Actions** if it is not already, and allow PR branches on the `github-pages` environment.
 
 ## Definition of Done
 
