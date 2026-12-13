@@ -1,0 +1,13 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1016;
+  --text: #f3f6f9;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 1rem;
+}
