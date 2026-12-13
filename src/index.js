@@ -5,5 +5,5 @@ const { makeSwapiDriver } = require('./swapi');
 
 run(app, {
   DOM: makeDOMDriver('#app'),
-  catalog: makeSwapiDriver(),
+  catalog: makeSwapiDriver((url) => fetch(url)),
 });
