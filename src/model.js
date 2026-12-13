@@ -106,7 +106,10 @@ function updateFilters(filters, action) {
   if (!action) return current;
   if (action.op === 'remove') return current.filter((item) => item.id !== action.id);
   const next = normalizeFilter(action.filter);
-  if (!next || current.some((item) => item.id === next.id)) return current;
+  if (!next) return current;
+  if (current.some((item) => item.id === next.id)) {
+    return current.filter((item) => item.id !== next.id);
+  }
   return current.concat(next);
 }
 

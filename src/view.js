@@ -18,14 +18,24 @@ function view(state) {
           phase === 'ready' ? characterList(current) : null,
         ])),
         h('main', { attrs: { id: 'profile', 'aria-label': 'Character profile' } }, [
-          phase === 'ready' ? profileView(current.profile) : pendingPanel(phase),
+          phase === 'ready' ? profileView(current.profile, current.filters) : pendingPanel(phase),
         ]),
       ]),
     ]),
   ]);
 }
 
-const FILTER_TIP = 'click to filter matching characters';
+const FILTER_TIP = 'toggle filter';
+
+function filterDomId(prefix, type, url) {
+  const slug = String(url || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return `${prefix}-${type}-${slug}`;
+}
+
+function filterPressed(filters, type, url) {
+  const id = `${type}:${String(url || '').replace(/\/$/, '')}`;
+  return (filters || []).some((item) => item.id === id);
+}
 
 function mast(state) {
   const filters = (state && state.filters) || [];
@@ -57,16 +67,27 @@ function chipView(filter) {
   ]);
 }
 
-function filterHit(type, name, url, body) {
+function filterHit(type, name, url, body, pressed) {
+  const tipId = filterDomId('filter-tip', type, url);
+  const nameId = filterDomId('filter-name', type, url);
   return h('button.filter-hit', {
+    style: { 'anchor-name': `--${tipId}` },
     attrs: {
       type: 'button',
+      'aria-pressed': pressed ? 'true' : 'false',
+      'aria-labelledby': nameId,
+      'aria-describedby': tipId,
       'data-filter-type': type,
       'data-filter-url': url,
       'data-filter-name': name,
-      'data-tooltip': FILTER_TIP,
     },
-  }, body);
+  }, [
+    h('span.filter-name', { attrs: { id: nameId } }, body),
+    h('span.filter-tip', {
+      style: { 'position-anchor': `--${tipId}` },
+      attrs: { id: tipId, role: 'tooltip' },
+    }, FILTER_TIP),
+  ]);
 }
 
 function searchForm(state) {
@@ -193,7 +214,7 @@ function pendingPanel(phase) {
   ]);
 }
 
-function profileView(profile) {
+function profileView(profile, filters) {
   if (!profile) {
     return h('div.empty-profile', [
       h('h2', 'No character selected'),
@@ -217,8 +238,7 @@ function profileView(profile) {
         h('span.k', 'Homeworld'),
         h('span.home-value', {
           class: { 'is-missing': !!(profile.homeworld && profile.homeworld.missing) },
-          attrs: valueAttrs('homeworld', profile.homeworld),
-        }, homeworldBody(profile.homeworld)),
+        }, homeworldBody(profile.homeworld, filters)),
       ]),
     ]),
     h('section', { attrs: { 'aria-labelledby': 'attr-heading' } }, [
@@ -228,11 +248,11 @@ function profileView(profile) {
     h('section', { attrs: { 'aria-labelledby': 'films-heading' } }, [
       h('h3', { attrs: { id: 'films-heading' } }, 'Films'),
       h('p.hint', 'Episode order, I through VI. Amber edge: appears. Plain edge: absent.'),
-      h('ol.films', (profile.films || []).map(filmView)),
+      h('ol.films', (profile.films || []).map((film) => filmView(film, filters))),
     ]),
     h('div.craft-grid', [
-      craftSection('starships', 'Starships', profile.starships, profile.starshipLinks),
-      craftSection('vehicles', 'Vehicles', profile.vehicles, profile.vehicleLinks),
+      craftSection('starships', 'Starships', profile.starships, profile.starshipLinks, filters),
+      craftSection('vehicles', 'Vehicles', profile.vehicles, profile.vehicleLinks, filters),
     ]),
   ]);
 }
@@ -261,13 +281,14 @@ function fieldView(field) {
   ]);
 }
 
-function homeworldBody(home) {
+function homeworldBody(home, filters) {
   if (!home || !home.text) return '';
-  if (!home.url) return home.text;
-  return filterHit('planet', home.text, home.url, home.text);
+  const name = h('span', { attrs: valueAttrs('homeworld', home) }, home.text);
+  if (!home.url) return name;
+  return filterHit('planet', home.text, home.url, name, filterPressed(filters, 'planet', home.url));
 }
 
-function filmView(film) {
+function filmView(film, filters) {
   const active = film.presence === 'active';
   const body = [
     h('span.num', film.episode),
@@ -281,10 +302,10 @@ function filmView(film) {
       'data-title': film.title,
       'data-presence': film.presence,
     },
-  }, film.url ? [filterHit('film', film.title, film.url, body)] : body);
+  }, film.url ? [filterHit('film', film.title, film.url, body, filterPressed(filters, 'film', film.url))] : body);
 }
 
-function craftSection(key, label, names, links) {
+function craftSection(key, label, names, links, filters) {
   const type = key === 'vehicles' ? 'vehicle' : 'starship';
   const list = links && links.length
     ? links
@@ -300,7 +321,7 @@ function craftSection(key, label, names, links) {
         attrs: { 'data-craft-name': item.name },
       }, [
         item.url
-          ? filterHit(type, item.name, item.url, item.name)
+          ? filterHit(type, item.name, item.url, item.name, filterPressed(filters, type, item.url))
           : h('span.craft-name', item.name),
       ]))),
   ]);

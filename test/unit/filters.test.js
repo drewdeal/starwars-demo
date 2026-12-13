@@ -201,7 +201,7 @@ test('the profile exposes filter targets with their SWAPI URLs', () => {
   assert.equal(missed.presence, 'dimmed');
 });
 
-test('adding and removing filters updates the list and drops duplicates', () => {
+test('clicking an active filter toggles it off, and the chip X still removes one', () => {
   const add = xs.create();
   const remove = xs.create();
   const catalog$ = xs.create();
@@ -220,26 +220,26 @@ test('adding and removing filters updates the list and drops duplicates', () => 
 
   catalog$.shamefullySendNext(catalog);
   add.shamefullySendNext(film('A New Hope', HOPE));
-  add.shamefullySendNext(film('A New Hope', `${HOPE}/`));
   add.shamefullySendNext({ type: 'film', name: 'The Empire Strikes Back', url: EMPIRE });
-  remove.shamefullySendNext(`film:${HOPE}`);
+  add.shamefullySendNext(film('A New Hope', `${HOPE}/`));
+  remove.shamefullySendNext(`film:${EMPIRE}`);
 
   assert.equal(states[0].people.length, 82);
   assert.equal(states[0].filters.length, 0);
   assert.equal(states[1].people.length, 18);
   assert.deepEqual(states[1].filters.map((item) => item.label), ['Film: A New Hope']);
-  assert.equal(states[2].people.length, 18);
-  assert.deepEqual(states[2].filters.map((item) => item.label), ['Film: A New Hope']);
-  assert.deepEqual(states[3].filters.map((item) => item.label), [
+  assert.deepEqual(states[2].filters.map((item) => item.label), [
     'Film: A New Hope',
     'Film: The Empire Strikes Back',
   ]);
-  assert.ok(states[3].people.length < 18);
+  assert.ok(states[2].people.length < 18);
+  assert.equal(states[2].people.some((person) => person.name === 'Luke Skywalker'), true);
+  assert.equal(states[2].people.some((person) => person.name === 'Yoda'), false);
+  assert.deepEqual(states[3].filters.map((item) => item.label), ['Film: The Empire Strikes Back']);
+  assert.equal(states[3].people.some((person) => person.name === 'Yoda'), true);
   assert.equal(states[3].people.some((person) => person.name === 'Luke Skywalker'), true);
-  assert.equal(states[3].people.some((person) => person.name === 'Yoda'), false);
-  assert.deepEqual(states[4].filters.map((item) => item.label), ['Film: The Empire Strikes Back']);
-  assert.equal(states[4].people.some((person) => person.name === 'Yoda'), true);
-  assert.equal(states[4].people.some((person) => person.name === 'Luke Skywalker'), true);
+  assert.equal(states[4].filters.length, 0);
+  assert.equal(states[4].people.length, 82);
 });
 
 test('resolveCatalog keeps SWAPI urls beside the display names', () => {
