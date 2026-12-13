@@ -15,7 +15,7 @@ The PO proxy ranked the four Step 2 exploration slices by learning value:
 
 #6 and #5 are one prototype because Morgan's core need is find-then-scan on one page. The profile is where card density and the data quirks show up. Search is how a second-screen lookup starts, including a query that matches nobody. A profile with no search would skip that entry. Search with no profile would skip the scan. This HTML is the smallest throwaway that lets Drew judge both.
 
-#7 sits on the card as a compact strip in episode order (`episode_id`, I through VI), so Drew can react to placement and readability. It is a preview inside this slice. Closing #7 waits for its own sign-off.
+#7 sits on the card as a compact strip in episode order (`episode_id`, I through VI), so Drew can react to placement and readability. It is a preview inside this slice. A separate page, [film-strip/index.html](film-strip/index.html), puts that strip on its own so the dimmed-versus-active row can be judged without the rest of the card. Notes: [film-strip/README.md](film-strip/README.md). Closing #7 waits for its own sign-off.
 
 #8 is a one-line deferral on the card. A fleet column would crowd the three-second scan, and the PO proxy ranked it last.
 

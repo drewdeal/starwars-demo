@@ -4,24 +4,34 @@ Star Wars Character Datapad — a Cycle.js FRP single-page app for Morgan, the s
 
 The behavior contract is the locked Gherkin in `acceptance/`. This repository also keeps the Step 1–4 discovery notes and the approved Step 3 HTML prototype.
 
-## Run the datapad
+## Quick start
 
-Requires Node.js 20 or newer.
+Requires Node.js 20 or newer. Nothing is installed globally.
 
 ```bash
-npm ci
-npm test
+npm install
+npm start
+```
+
+`npm start` builds `dist/` and serves it at http://localhost:8080/. That address is printed in the console. The build matches `npm run build`: browserify writes `dist/bundle.js` from `src/index.js`, and `public/index.html` and `public/styles.css` are copied beside it. The dev bundle also includes a source map. `npm run build` does not.
+
+Saving a file under `src/` rebuilds `dist/bundle.js`. Saving `public/index.html` or `public/styles.css` copies that file into `dist/`. Refresh the browser to load the rebuild. Set `PORT` to serve on another port. `npm test` and `npm run build` are unchanged, and CI does not run the dev server.
+
+To serve a one-shot build without watch:
+
+```bash
 npm run build
 python3 -m http.server --directory dist 4173
 ```
 
-Open `http://127.0.0.1:4173/`. `npm run build` browserifies `src/index.js` to `dist/bundle.js` and copies `public/index.html` and `public/styles.css` next to it. Asset URLs are relative (`./bundle.js`, `./styles.css`) so the same `dist/` tree works at the GitHub Pages root and at `/pr-<N>/`.
+Open `http://localhost:8080/` after `npm start`, or `http://127.0.0.1:4173/` for the one-shot server. Asset URLs are relative (`./bundle.js`, `./styles.css`) so the same `dist/` tree works at the GitHub Pages root and at `/pr-<N>/`.
 
 The page calls `https://swapi.info/api/` from the browser. The first paint is a loading state, then the 82-person list with Luke Skywalker selected.
 
 | Where | URL |
 |---|---|
-| Local build | `http://127.0.0.1:4173/` |
+| Local dev (`npm start`) | `http://localhost:8080/` |
+| One-shot build | `http://127.0.0.1:4173/` |
 | Production, after merge to `main` | <https://drewdeal.github.io/starwars-demo/> |
 | Step 3 prototype archive, after merge | <https://drewdeal.github.io/starwars-demo/prototype/> |
 | Pull request SPA preview | `https://drewdeal.github.io/starwars-demo/pr-<N>/` |
@@ -35,6 +45,7 @@ In **Repo Settings → Pages**, set the source to **GitHub Actions** if it is no
 
 | Script | What it runs |
 |---|---|
+| `npm start` | Build `dist/`, serve it at http://localhost:8080/, and rebuild on change |
 | `npm run test:unit` | Node's built-in test runner, `test/unit/*.test.js` |
 | `npm run test:atdd` | Cucumber against `acceptance/*.feature` |
 | `npm test` | Unit tests, then ATDD |
