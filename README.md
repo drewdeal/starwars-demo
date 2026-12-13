@@ -36,6 +36,12 @@ Step 3 (`vsm:3-prototype`) is a disposable plain-HTML datapad for the first lock
 
 GitHub Actions Pages publishes `docs/` from [`.github/workflows/pages.yml`](.github/workflows/pages.yml). An open pull request is deployed at `/pr-<N>/prototype/` so the preview is clickable before merge. A push to `main`, a manual run, or a closed pull request republishes `main`. In **Repo Settings → Pages**, set the source to **GitHub Actions** if it is not already, and allow PR branches on the `github-pages` environment.
 
+## Executable specification — Step 4
+
+Step 4 (`vsm:4-executable-spec`) locks the human-owned Gherkin acceptance tests for the MVP datapad ([Issue #10](https://github.com/drewdeal/starwars-demo/issues/10)). Agentic coding in Step 5 may execute them and does not edit them without Drew's approval ([CODEOWNERS](.github/CODEOWNERS)).
+
+- [Acceptance specs](acceptance/README.md)
+
 ## Definition of Done
 
 Responsive web bar for datapad UI — layout, accessibility, data states, craft, and the human merge gate: [docs/definition-of-done.md](docs/definition-of-done.md).
