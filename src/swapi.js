@@ -15,17 +15,28 @@ function indexByUrl(records) {
   return map;
 }
 
-function lookupName(map, url) {
-  if (!url) return 'unknown';
-  const record = map.get(normalizeUrl(url));
-  return record && record.name ? record.name : 'unknown';
+function lookupNames(map, urls) {
+  return lookupNamed(map, urls).map((item) => item.name);
 }
 
-function lookupNames(map, urls) {
+function lookupNamed(map, urls) {
   return (urls || []).map((url) => {
-    const record = map.get(normalizeUrl(url));
-    return record && record.name ? record.name : null;
+    const key = normalizeUrl(url);
+    if (!key) return null;
+    const record = map.get(key);
+    if (!record || !record.name) return null;
+    return { name: record.name, url: key };
   }).filter(Boolean);
+}
+
+function lookupPlanet(map, url) {
+  const key = url ? normalizeUrl(url) : '';
+  if (!key) return { name: 'unknown', url: '' };
+  const record = map.get(key);
+  return {
+    name: record && record.name ? record.name : 'unknown',
+    url: key,
+  };
 }
 
 function resolveCatalog(raw) {
@@ -34,21 +45,29 @@ function resolveCatalog(raw) {
   const starships = indexByUrl(raw.starships);
   const vehicles = indexByUrl(raw.vehicles);
   return {
-    people: raw.people.map((person) => ({
-      name: person.name,
-      height: person.height,
-      mass: person.mass,
-      hair: person.hair_color,
-      skin: person.skin_color,
-      eyes: person.eye_color,
-      birth: person.birth_year,
-      gender: person.gender,
-      homeworld: lookupName(planets, person.homeworld),
-      species: lookupNames(species, person.species),
-      filmUrls: (person.films || []).slice(),
-      starships: lookupNames(starships, person.starships),
-      vehicles: lookupNames(vehicles, person.vehicles),
-    })),
+    people: raw.people.map((person) => {
+      const planet = lookupPlanet(planets, person.homeworld);
+      const ships = lookupNamed(starships, person.starships);
+      const rides = lookupNamed(vehicles, person.vehicles);
+      return {
+        name: person.name,
+        height: person.height,
+        mass: person.mass,
+        hair: person.hair_color,
+        skin: person.skin_color,
+        eyes: person.eye_color,
+        birth: person.birth_year,
+        gender: person.gender,
+        homeworld: planet.name,
+        homeworldUrl: planet.url,
+        species: lookupNames(species, person.species),
+        filmUrls: (person.films || []).map((url) => normalizeUrl(url)).filter(Boolean),
+        starships: ships.map((item) => item.name),
+        starshipUrls: ships.map((item) => item.url),
+        vehicles: rides.map((item) => item.name),
+        vehicleUrls: rides.map((item) => item.url),
+      };
+    }),
     films: raw.films.map((film) => ({
       episodeId: film.episode_id,
       title: film.title,
