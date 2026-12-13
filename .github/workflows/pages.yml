@@ -1,4 +1,6 @@
-# Publishes docs/ to GitHub Pages, including a /pr-<N>/ preview for open pull requests.
+# Publishes the Cycle.js datapad to GitHub Pages.
+# Open pull requests are previewed at /pr-<N>/ and keep the Step 3 prototype at /pr-<N>/prototype/.
+# Pushes to main, manual runs, and closed pull requests publish dist/ at the site root and keep /prototype/.
 name: Deploy GitHub Pages
 
 on:
@@ -41,6 +43,22 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           path: _pr
 
+      - name: Setup Node for the pull request
+        if: github.event_name == 'pull_request' && github.event.action != 'closed'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: _pr/package-lock.json
+
+      - name: Test and build the pull request SPA
+        if: github.event_name == 'pull_request' && github.event.action != 'closed'
+        working-directory: _pr
+        run: |
+          npm ci
+          npm test
+          npm run build
+
       - name: Assemble PR preview site
         if: github.event_name == 'pull_request' && github.event.action != 'closed'
         env:
@@ -48,11 +66,23 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          if [ -d _main/docs ]; then
+          if [ -f _main/package.json ]; then
+            npm --prefix _main ci
+            npm --prefix _main test
+            npm --prefix _main run build
+            cp -a _main/dist/. _site/
+            mkdir -p _site/prototype
+            cp -a _main/docs/prototype/. _site/prototype/
+          elif [ -d _main/docs ]; then
             cp -a _main/docs/. _site/
           fi
-          mkdir -p "_site/pr-${PR_NUMBER}"
-          cp -a _pr/docs/. "_site/pr-${PR_NUMBER}/"
+          test -f _pr/dist/index.html
+          test -f _pr/dist/bundle.js
+          test -f _pr/dist/styles.css
+          mkdir -p "_site/pr-${PR_NUMBER}/prototype"
+          cp -a _pr/dist/. "_site/pr-${PR_NUMBER}/"
+          cp -a _pr/docs/prototype/. "_site/pr-${PR_NUMBER}/prototype/"
+          touch _site/.nojekyll
           if [ ! -f _site/index.html ]; then
             printf '%s\n' \
               '<!DOCTYPE html>' \
@@ -60,11 +90,11 @@ jobs:
               '<head>' \
               '<meta charset="utf-8">' \
               '<meta name="robots" content="noindex, nofollow">' \
-              "<meta http-equiv=\"refresh\" content=\"0; url=./pr-${PR_NUMBER}/prototype/\">" \
+              "<meta http-equiv=\"refresh\" content=\"0; url=./pr-${PR_NUMBER}/\">" \
               '<title>Datapad PR preview</title>' \
               '</head>' \
               '<body>' \
-              "<p><a href=\"./pr-${PR_NUMBER}/prototype/\">Open the PR ${PR_NUMBER} prototype</a></p>" \
+              "<p><a href=\"./pr-${PR_NUMBER}/\">Open the PR ${PR_NUMBER} datapad</a></p>" \
               '</body>' \
               '</html>' > _site/index.html
           fi
@@ -75,27 +105,31 @@ jobs:
         with:
           ref: main
 
+      - name: Setup Node
+        if: github.event_name != 'pull_request' || github.event.action == 'closed'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Test and build the SPA
+        if: github.event_name != 'pull_request' || github.event.action == 'closed'
+        run: |
+          npm ci
+          npm test
+          npm run build
+
       - name: Assemble production site
         if: github.event_name != 'pull_request' || github.event.action == 'closed'
         run: |
           set -euo pipefail
-          mkdir -p _site
-          if [ -d docs ]; then
-            cp -a docs/. _site/
-          else
-            printf '%s\n' \
-              '<!DOCTYPE html>' \
-              '<html lang="en">' \
-              '<head>' \
-              '<meta charset="utf-8">' \
-              '<meta name="robots" content="noindex, nofollow">' \
-              '<title>Star Wars Datapad</title>' \
-              '</head>' \
-              '<body>' \
-              '<p>Docs have not been published yet.</p>' \
-              '</body>' \
-              '</html>' > _site/index.html
-          fi
+          test -f dist/index.html
+          test -f dist/bundle.js
+          test -f dist/styles.css
+          mkdir -p _site/prototype
+          cp -a dist/. _site/
+          cp -a docs/prototype/. _site/prototype/
+          touch _site/.nojekyll
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -113,12 +147,14 @@ jobs:
         if: github.event_name == 'pull_request' && github.event.action != 'closed'
         uses: actions/github-script@v7
         env:
-          PREVIEW_URL: https://drewdeal.github.io/starwars-demo/pr-${{ github.event.pull_request.number }}/prototype/
+          SPA_URL: https://drewdeal.github.io/starwars-demo/pr-${{ github.event.pull_request.number }}/
+          PROTOTYPE_URL: https://drewdeal.github.io/starwars-demo/pr-${{ github.event.pull_request.number }}/prototype/
         with:
           script: |
             const marker = '<!-- pr-preview-url -->';
-            const url = process.env.PREVIEW_URL;
-            const body = `${marker}\nPreview: ${url}\n`;
+            const spa = process.env.SPA_URL;
+            const prototype = process.env.PROTOTYPE_URL;
+            const body = `${marker}\nLive SPA preview: ${spa}\nStep 3 prototype archive: ${prototype}\n`;
             const comments = await github.paginate(github.rest.issues.listComments, {
               owner: context.repo.owner,
               repo: context.repo.repo,
