@@ -15,9 +15,15 @@ The PO proxy ranked the four Step 2 exploration slices by learning value:
 
 #6 and #5 are one prototype because Morgan's core need is find-then-scan on one page. The profile is where card density and the data quirks show up. Search is how a second-screen lookup starts, including a query that matches nobody. A profile with no search would skip that entry. Search with no profile would skip the scan. This HTML is the smallest throwaway that lets Drew judge both.
 
-#7 sits on the card as a compact strip in episode order (`episode_id`, I through VI), so Drew can react to placement and readability. It is a preview inside this slice. A separate page, [film-strip/index.html](film-strip/index.html), puts that strip on its own so the dimmed-versus-active row can be judged without the rest of the card. Notes: [film-strip/README.md](film-strip/README.md). Closing #7 waits for its own sign-off.
+#7 sits on the card as a compact strip in episode order (`episode_id`, I through VI), so Drew can react to placement and readability. It is a preview inside this slice. A separate static page for that strip was removed; see [Iteration learnings](#iteration-learnings).
 
 #8 is a one-line deferral on the card. A fleet column would crowd the three-second scan, and the PO proxy ranked it last.
+
+## Iteration learnings
+
+The first iteration did not use the static prototypes for [#7](https://github.com/drewdeal/starwars-demo/issues/7) and [#8](https://github.com/drewdeal/starwars-demo/issues/8). The working SPA already covered the film strip and the craft cards, so those HTML pages were not the place to learn. That iteration created a new story, [#21](https://github.com/drewdeal/starwars-demo/issues/21): click a starship, planet, or film on the profile to filter the character list.
+
+Working norm: when a feature is an iteration of the current working design, prototype it directly in the working software, previewed on the pull request at `/pr-<N>/`, instead of in static HTML. That path fits when three conditions hold: there is already a working design, the change is a low-risk increment, and a pull request preview is available before merge. Static HTML prototypes stay the tool for new or uncertain designs.
 
 ## What Drew is looking at
 
