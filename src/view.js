@@ -1,15 +1,223 @@
 const { h } = require('@cycle/dom');
 
+function children(nodes) {
+  return nodes.filter(Boolean);
+}
+
 function view(state) {
   const phase = state && state.phase ? state.phase : 'idle';
+  const current = state || {};
   return h('div.page', { attrs: { 'data-phase': phase } }, [
-    h('header.mast', [
+    h('a.skip', { attrs: { href: '#character-search' } }, 'Skip to search'),
+    h('div.device', [
+      mast(),
+      h('div.layout', [
+        h('aside', { attrs: { 'aria-label': 'Characters' } }, children([
+          searchForm(current),
+          phase === 'ready' ? statusRegion(current) : null,
+          phase === 'ready' ? characterList(current) : null,
+        ])),
+        h('main', { attrs: { id: 'profile', 'aria-label': 'Character profile' } }, [
+          phase === 'ready' ? profileView(current.profile) : pendingPanel(phase),
+        ]),
+      ]),
+    ]),
+  ]);
+}
+
+function mast() {
+  return h('header.mast', [
+    h('div', [
       h('p.eyebrow', 'Star Wars'),
       h('h1', 'Datapad'),
     ]),
-    h('main', { attrs: { 'aria-label': 'Character profile' } }, [
-      h('p', 'Character datapad'),
+    h('p.tagline', 'Who they are, in one glance'),
+  ]);
+}
+
+function searchForm(state) {
+  const query = state.query || '';
+  return h('form', { attrs: { id: 'search-form', role: 'search' } }, [
+    h('label', { attrs: { for: 'character-search' } }, 'Search characters'),
+    h('div.search-row', children([
+      h('input#character-search', {
+        props: { type: 'search', value: query },
+        attrs: {
+          placeholder: 'A few letters of a name',
+          autocomplete: 'off',
+          enterkeyhint: 'search',
+          spellcheck: 'false',
+        },
+      }),
+      query
+        ? h('button.clear', { attrs: { type: 'button', 'data-action': 'clear' } }, 'Clear search')
+        : null,
+    ])),
+  ]);
+}
+
+function statusRegion(state) {
+  return h('div.status', {
+    class: { 'is-empty': !!state.noMatch },
+    attrs: {
+      id: 'result-status',
+      'aria-live': 'polite',
+      'aria-atomic': 'true',
+    },
+  }, state.statusText || '');
+}
+
+function characterList(state) {
+  const people = state.people || [];
+  return h('ul.rows', {
+    attrs: {
+      id: 'character-list',
+      'data-list': 'characters',
+      'data-ready': 'true',
+    },
+  }, people.map(characterRow));
+}
+
+function characterRow(person) {
+  return h('li', [
+    h('button.row', {
+      class: { 'is-selected': !!person.selected },
+      attrs: {
+        type: 'button',
+        'data-name': person.name,
+        'aria-label': person.name,
+        'aria-current': person.selected ? 'true' : 'false',
+      },
+    }, [
+      h('span.mono', { attrs: { 'aria-hidden': 'true' } }, person.monogram || ''),
+      h('span.row-text', [
+        h('span.name', person.name),
+        h('span.sub', person.homeworld || ''),
+      ]),
     ]),
+  ]);
+}
+
+function pendingPanel(phase) {
+  if (phase === 'loading') {
+    return h('div.panel', {
+      attrs: { 'data-state': 'loading', role: 'status', 'aria-live': 'polite' },
+    }, [
+      h('h2', 'Loading character data'),
+      h('p', 'Character data is loading.'),
+    ]);
+  }
+  if (phase === 'error') {
+    return h('div.panel.panel-error', {
+      attrs: { 'data-state': 'error', role: 'alert' },
+    }, [
+      h('h2', 'Character data could not be loaded'),
+      h('p', 'The catalog did not come through. Try again in a moment.'),
+      h('button.retry', { attrs: { type: 'button', 'data-action': 'retry' } }, 'Retry'),
+    ]);
+  }
+  return h('div.panel', { attrs: { 'data-state': 'idle' } }, [
+    h('h2', 'Character catalog'),
+    h('p', 'The character list is not on screen yet.'),
+  ]);
+}
+
+function profileView(profile) {
+  if (!profile) {
+    return h('div.empty-profile', [
+      h('h2', 'No character selected'),
+      h('p', 'Choose a name from the list to scan attributes, species, homeworld, films, and craft.'),
+    ]);
+  }
+  return h('article.profile', { attrs: { 'data-profile': profile.name } }, [
+    h('div.who', [
+      h('div.avatar', { attrs: { 'aria-hidden': 'true' } }, profile.monogram || ''),
+      h('h2', { attrs: { 'data-field': 'name' } }, profile.name),
+    ]),
+    h('div.identity', [
+      h('div.cell', [
+        h('span.k', 'Species'),
+        h('span.badge', {
+          class: { 'is-known': !(profile.species && profile.species.intentionalGap) },
+          attrs: speciesAttrs(profile.species),
+        }, profile.species ? profile.species.text : ''),
+      ]),
+      h('div.cell', [
+        h('span.k', 'Homeworld'),
+        h('span.home-value', {
+          class: { 'is-missing': !!(profile.homeworld && profile.homeworld.missing) },
+          attrs: valueAttrs('homeworld', profile.homeworld),
+        }, profile.homeworld ? profile.homeworld.text : ''),
+      ]),
+    ]),
+    h('section', { attrs: { 'aria-labelledby': 'attr-heading' } }, [
+      h('h3', { attrs: { id: 'attr-heading' } }, 'Attributes'),
+      h('div.attrs', (profile.fields || []).map(fieldView)),
+    ]),
+    h('section', { attrs: { 'aria-labelledby': 'films-heading' } }, [
+      h('h3', { attrs: { id: 'films-heading' } }, 'Films'),
+      h('p.hint', 'Episode order, I through VI. Amber edge: appears. Plain edge: absent.'),
+      h('ol.films', (profile.films || []).map(filmView)),
+    ]),
+    h('div.craft-grid', [
+      craftSection('starships', 'Starships', profile.starships),
+      craftSection('vehicles', 'Vehicles', profile.vehicles),
+    ]),
+  ]);
+}
+
+function speciesAttrs(species) {
+  const attrs = { 'data-field': 'species' };
+  if (species && species.intentionalGap) attrs['data-gap'] = 'intentional';
+  if (species && species.missing) attrs['data-missing'] = 'true';
+  return attrs;
+}
+
+function valueAttrs(field, value) {
+  const attrs = { 'data-field': field };
+  if (value && value.missing) attrs['data-missing'] = 'true';
+  return attrs;
+}
+
+function fieldView(field) {
+  const missing = !!field.missing;
+  const body = missing || !field.unit
+    ? [h('span.v', { class: { 'is-missing': missing } }, field.text)]
+    : [h('span.v', field.text), ' ', h('span.u', field.unit)];
+  return h('div.attr', [
+    h('span.k', field.label),
+    h('span', { attrs: valueAttrs(field.key, field) }, body),
+  ]);
+}
+
+function filmView(film) {
+  const active = film.presence === 'active';
+  return h('li', {
+    class: { film: true, 'is-in': active, 'is-out': !active },
+    attrs: {
+      'data-episode': film.episode,
+      'data-title': film.title,
+      'data-presence': film.presence,
+    },
+  }, [
+    h('span.num', film.episode),
+    h('span.title', film.title),
+    h('span.flag', active ? 'Appears' : 'Absent'),
+  ]);
+}
+
+function craftSection(key, label, names) {
+  const list = names || [];
+  const id = key + '-heading';
+  return h('section.craft', {
+    attrs: { 'data-craft': key, 'aria-labelledby': id },
+  }, [
+    h('h3', { attrs: { id: id } }, label),
+    list.length === 0
+      ? h('p.badge.none', { attrs: { 'data-craft-empty': 'true' } }, 'None')
+      : h('ul.craft-list', list.map((name) => h('li.craft-card', {
+        attrs: { 'data-craft-name': name },
+      }, name))),
   ]);
 }
 
