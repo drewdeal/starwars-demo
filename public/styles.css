@@ -80,11 +80,84 @@ body {
 .mast {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 4px 16px;
+  gap: 8px 16px;
   padding: 14px 14px 12px;
   border-bottom: 1px solid var(--line);
+}
+
+.mast-brand {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.mast-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 4px 0 12px;
+  background: var(--in-film);
+  color: var(--text);
+  border: 1px solid var(--amber);
+  border-radius: 999px;
+}
+
+.chip-label {
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.chip-remove {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--amber);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.chip:hover .chip-remove,
+.chip:focus-within .chip-remove,
+.chip-remove:focus,
+.chip-remove:focus-visible {
+  opacity: 1;
+}
+
+.chip-remove:hover,
+.chip-remove:focus-visible {
+  background: rgba(242, 197, 107, 0.16);
 }
 
 .eyebrow {
@@ -456,6 +529,8 @@ h3 {
   border-radius: 8px;
 }
 
+.film.is-filter { padding: 0; }
+
 .film.is-in {
   background: var(--in-film);
   border-color: var(--amber);
@@ -508,8 +583,77 @@ h3 {
 .craft-card {
   min-height: 44px;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   overflow-wrap: anywhere;
+  padding: 0;
+}
+
+.craft-name,
+.craft-card .filter-hit {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.filter-hit {
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.film .filter-hit {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.home-value .filter-hit {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  margin: 0 -10px;
+  text-align: left;
+  font-size: 1.125rem;
+  font-weight: inherit;
+}
+
+.filter-hit:hover,
+.filter-hit:focus-visible {
+  background: rgba(242, 197, 107, 0.12);
+}
+
+.filter-hit:hover::after,
+.filter-hit:focus::after,
+.filter-hit:focus-visible::after {
+  content: "click to filter matching characters";
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 30;
+  width: max-content;
+  max-width: min(18rem, calc(100vw - 24px));
+  padding: 10px 12px;
+  background: var(--amber);
+  color: #1a1408;
+  border-radius: 8px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
 }
 
 .badge.none {
@@ -597,6 +741,10 @@ h3 {
 @media (min-width: 1100px) {
   .attrs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .films { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+@media (hover: none) {
+  .chip-remove { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
