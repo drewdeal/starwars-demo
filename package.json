@@ -8,7 +8,7 @@
   "scripts": {
     "build": "node scripts/build.js",
     "test:unit": "node --test test/unit/*.test.js",
-    "test:atdd": "node test/atdd/pending.js",
+    "test:atdd": "cucumber-js",
     "test": "npm run test:unit && npm run test:atdd"
   },
   "dependencies": {
