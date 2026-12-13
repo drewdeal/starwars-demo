@@ -31,3 +31,7 @@ Step 3 (`vsm:3-prototype`) is a disposable plain-HTML datapad for the first lock
 
 - [Open the prototype](docs/prototype/index.html)
 - [Step 3 notes, feedback questions, and human sign-off](docs/prototype/README.md)
+
+## Definition of Done
+
+Responsive web bar for datapad UI — layout, accessibility, data states, craft, and the human merge gate: [docs/definition-of-done.md](docs/definition-of-done.md).

@@ -67,6 +67,11 @@ Step 4 waits on Drew: Cycle.js `h(...)` hyperscript views, then Gherkin executab
 - [ ] #8 stays deferred
 - [ ] This layout is approved to become Cycle.js `h(...)` hyperscript views
 - [ ] This layout is approved as the basis for Step 4 Gherkin
+- [ ] The slice meets the [Definition of Done](../definition-of-done.md) on the surfaces it touches
+
+## Definition of Done
+
+UI on this slice is held to the datapad [Definition of Done](../definition-of-done.md): layout at about 390, 768, and 1280px, 44px targets, a visible focus ring, AA contrast, and deliberate rendering of the SWAPI quirks. Drew's sign-off above is the human gate in that bar.
 
 ## Open it
 
