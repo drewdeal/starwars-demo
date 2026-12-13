@@ -24,3 +24,10 @@ Step 1 (`vsm:1-clarify`) records why the datapad is worth building, what a time-
 - [Feasible — MVP boundaries and image options](docs/clarify/02-feasible.md) ([Issue #2](https://github.com/drewdeal/starwars-demo/issues/2))
 - [Usable — persona and demand](docs/clarify/03-usable.md) ([Issue #3](https://github.com/drewdeal/starwars-demo/issues/3))
 - [MVP features for the end user](docs/mvp-features.md)
+
+## Prototype — Step 3: Rapid Prototyping
+
+Step 3 (`vsm:3-prototype`) is a disposable plain-HTML datapad for the first locked slice: At-a-Glance Profile ([Issue #6](https://github.com/drewdeal/starwars-demo/issues/6)) and Instant Search ([Issue #5](https://github.com/drewdeal/starwars-demo/issues/5)).
+
+- [Open the prototype](docs/prototype/index.html)
+- [Step 3 notes, feedback questions, and human sign-off](docs/prototype/README.md)
