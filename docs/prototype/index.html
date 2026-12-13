@@ -141,6 +141,22 @@
       color: var(--dim);
     }
 
+    .proto-links {
+      margin: 0 0 8px;
+    }
+
+    .proto-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--amber);
+      font-weight: 650;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+
+    .proto-links a:hover { text-decoration: underline; }
+
     .device {
       background: var(--device);
       border: 1px solid var(--line);
@@ -572,6 +588,7 @@
 <body>
   <a class="skip" href="#character-search">Skip to search</a>
   <div class="page">
+    <p class="proto-links"><a href="film-strip/index.html">REJECTED: 6-film strip prototype</a></p>
     <nav class="switcher" aria-label="Prototype state switcher">
       <p class="switcher-label">Prototype state</p>
       <div class="switcher-actions">
