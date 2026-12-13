@@ -226,12 +226,23 @@ input[type="search"]::-webkit-search-decoration {
   max-width: 40rem;
 }
 
+.list-scroll {
+  min-width: 0;
+  max-height: 45vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.list-scroll:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
 .rows {
   list-style: none;
   margin: 0;
   padding: 0;
-  max-height: 240px;
-  overflow: auto;
 }
 
 .row {
@@ -523,6 +534,14 @@ h3 {
     overflow: hidden;
   }
 
+  #app {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
   .page {
     flex: 1;
     min-height: 0;
@@ -542,19 +561,27 @@ h3 {
     min-height: 0;
     display: grid;
     grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
   }
 
   aside {
     display: flex;
     flex-direction: column;
     min-height: 0;
+    max-height: 100%;
+    overflow: hidden;
     border-right: 1px solid var(--line);
   }
 
-  .rows {
-    flex: 1;
-    max-height: none;
+  aside > form,
+  aside > .status {
+    flex: 0 0 auto;
+  }
+
+  .list-scroll {
+    flex: 1 1 auto;
     min-height: 0;
+    max-height: 100%;
   }
 
   main {

@@ -12,7 +12,7 @@ function view(state) {
     h('div.device', [
       mast(),
       h('div.layout', [
-        h('aside', { attrs: { 'aria-label': 'Characters' } }, children([
+        h('aside', { attrs: { 'aria-label': 'Character lookup' } }, children([
           searchForm(current),
           phase === 'ready' ? statusRegion(current) : null,
           phase === 'ready' ? characterList(current) : null,
@@ -69,26 +69,63 @@ function statusRegion(state) {
 
 function characterList(state) {
   const people = state.people || [];
-  return h('ul.rows', {
+  return h('div.list-scroll', {
     attrs: {
-      id: 'character-list',
-      'data-list': 'characters',
-      'data-ready': 'true',
+      role: 'region',
+      'aria-label': 'Characters',
+      tabindex: '0',
+      'data-list-scroll': 'true',
     },
-  }, people.map(characterRow));
+  }, [
+    h('ul.rows', {
+      attrs: {
+        id: 'character-list',
+        'data-list': 'characters',
+        'data-ready': 'true',
+      },
+    }, people.map(characterRow)),
+  ]);
+}
+
+function revealRow(elm) {
+  if (!elm || typeof elm.getBoundingClientRect !== 'function' || typeof elm.closest !== 'function') return;
+  const container = elm.closest('[data-list-scroll]');
+  if (!container || typeof container.getBoundingClientRect !== 'function') return;
+  const place = () => {
+    const row = elm.getBoundingClientRect();
+    const box = container.getBoundingClientRect();
+    if (row.height === 0 && box.height === 0) return;
+    if (row.top < box.top) container.scrollTop -= box.top - row.top;
+    else if (row.bottom > box.bottom) container.scrollTop += row.bottom - box.bottom;
+  };
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(place);
+  else place();
 }
 
 function characterRow(person) {
-  return h('li', [
-    h('button.row', {
-      class: { 'is-selected': !!person.selected },
-      attrs: {
-        type: 'button',
-        'data-name': person.name,
-        'aria-label': person.name,
-        'aria-current': person.selected ? 'true' : 'false',
+  const data = {
+    class: { 'is-selected': !!person.selected },
+    attrs: {
+      type: 'button',
+      'data-name': person.name,
+      'aria-label': person.name,
+      'aria-current': person.selected ? 'true' : 'false',
+    },
+  };
+  if (person.selected) {
+    data.hook = {
+      insert(vnode) {
+        revealRow(vnode && vnode.elm);
       },
-    }, [
+      postpatch(oldVnode, vnode) {
+        const attrs = oldVnode && oldVnode.data && oldVnode.data.attrs;
+        const wasSelected = !!(attrs && attrs['aria-current'] === 'true');
+        if (!wasSelected) revealRow(vnode && vnode.elm);
+      },
+    };
+  }
+  return h('li', { key: person.name }, [
+    h('button.row', data, [
       h('span.mono', { attrs: { 'aria-hidden': 'true' } }, person.monogram || ''),
       h('span.row-text', [
         h('span.name', person.name),
