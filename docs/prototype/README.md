@@ -76,3 +76,5 @@ UI on this slice is held to the datapad [Definition of Done](../definition-of-do
 ## Open it
 
 From the repo root, open `docs/prototype/index.html` in a browser (double-click, or drag the file into a window). Nothing to install. Use the prototype state bar, the search box, and the character rows. Keyboard: Tab through the controls, type in the search box, and press Up or Down inside the character list.
+
+After merge to `main`, the same page is published at <https://drewdeal.github.io/starwars-demo/prototype/>. [`.github/workflows/pages.yml`](../../.github/workflows/pages.yml) deploys `docs/` on push to `main` and on a manual run. `docs/index.html` redirects to `./prototype/` so the Pages root resolves. In **Repo Settings → Pages**, set the source to **GitHub Actions** if it is not already. The prototype sends `noindex, nofollow`.

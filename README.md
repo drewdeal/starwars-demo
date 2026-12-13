@@ -31,6 +31,9 @@ Step 3 (`vsm:3-prototype`) is a disposable plain-HTML datapad for the first lock
 
 - [Open the prototype](docs/prototype/index.html)
 - [Step 3 notes, feedback questions, and human sign-off](docs/prototype/README.md)
+- Live preview, after merge to `main`: <https://drewdeal.github.io/starwars-demo/prototype/>
+
+GitHub Actions Pages is the standard preview for HTML under `docs/`. [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publishes that folder on every push to `main` (and from a manual run). `docs/index.html` redirects to `./prototype/` so the site root resolves. In **Repo Settings → Pages**, set the source to **GitHub Actions** if it is not already.
 
 ## Definition of Done
 
