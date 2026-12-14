@@ -30,10 +30,109 @@ function presentSpecies(species) {
   return { text: species.join(', '), intentionalGap: false, missing: false };
 }
 
-function filterPeople(people, query) {
+const FILTER_TYPES = {
+  film: 'Film',
+  starship: 'Starship',
+  vehicle: 'Vehicle',
+  planet: 'Planet',
+};
+
+const URL_KEYS = {
+  film: ['filmUrls', 'films'],
+  starship: ['starshipUrls', 'starships'],
+  vehicle: ['vehicleUrls', 'vehicles'],
+  planet: ['homeworldUrl', 'homeworld'],
+};
+
+function isUrl(value) {
+  return typeof value === 'string' && /^https?:\/\//i.test(value.trim());
+}
+
+function collectUrls(person, type) {
+  const found = [];
+  for (const key of URL_KEYS[type] || []) {
+    const value = person[key];
+    if (Array.isArray(value)) {
+      for (const item of value) {
+        if (isUrl(item)) found.push(filmKey(item));
+        else if (item && isUrl(item.url)) found.push(filmKey(item.url));
+      }
+    } else if (isUrl(value)) {
+      found.push(filmKey(value));
+    }
+  }
+  return found;
+}
+
+function normalizeFilter(filter) {
+  if (!filter || !FILTER_TYPES[filter.type] || !filter.name || !isUrl(filter.url)) return null;
+  const url = filmKey(filter.url);
+  return {
+    id: `${filter.type}:${url}`,
+    type: filter.type,
+    name: String(filter.name),
+    url,
+  };
+}
+
+function personMatchesFilter(person, filter) {
+  const next = normalizeFilter(filter);
+  if (!person || !next) return false;
+  return collectUrls(person, next.type).includes(next.url);
+}
+
+function presentFilters(filters) {
+  const seen = new Set();
+  const chips = [];
+  for (const filter of filters || []) {
+    const next = normalizeFilter(filter);
+    if (!next || seen.has(next.id)) continue;
+    seen.add(next.id);
+    const label = `${FILTER_TYPES[next.type]}: ${next.name}`;
+    chips.push({
+      id: next.id,
+      type: next.type,
+      name: next.name,
+      url: next.url,
+      label,
+      removeLabel: `Remove filter ${label}`,
+    });
+  }
+  return chips;
+}
+
+function updateFilters(filters, action) {
+  const current = Array.isArray(filters) ? filters : [];
+  if (!action) return current;
+  if (action.op === 'remove') return current.filter((item) => item.id !== action.id);
+  const next = normalizeFilter(action.filter);
+  if (!next) return current;
+  if (current.some((item) => item.id === next.id)) {
+    return current.filter((item) => item.id !== next.id);
+  }
+  return current.concat(next);
+}
+
+function matchesActiveFilters(person, filters) {
+  const groups = new Map();
+  for (const filter of filters || []) {
+    const next = normalizeFilter(filter);
+    if (!next) continue;
+    if (!groups.has(next.type)) groups.set(next.type, []);
+    groups.get(next.type).push(next);
+  }
+  for (const group of groups.values()) {
+    if (!group.some((item) => personMatchesFilter(person, item))) return false;
+  }
+  return true;
+}
+
+function filterPeople(people, query, filters) {
   const needle = String(query || '').trim().toLowerCase();
+  const active = Array.isArray(filters) ? filters : [];
   return (people || [])
     .filter((person) => !needle || person.name.toLowerCase().includes(needle))
+    .filter((person) => matchesActiveFilters(person, active))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -59,18 +158,39 @@ function filmStrip(person, films) {
     .map((film) => ({
       episode: ROMAN[film.episodeId] || String(film.episodeId),
       title: film.title,
+      url: filmKey(film.url),
       presence: seen.has(filmKey(film.url)) ? 'active' : 'dimmed',
     }));
 }
 
-function statusText(query, count) {
+function statusText(query, count, filters) {
   const q = String(query || '').trim();
-  if (!q) return `${count} ${count === 1 ? 'character' : 'characters'}`;
+  const filtered = Array.isArray(filters) && filters.length > 0;
+  if (!q && !filtered) return `${count} ${count === 1 ? 'character' : 'characters'}`;
   if (count === 0) {
-    return `No characters match “${q}”. Try a few letters of a name.`;
+    if (!filtered) return `No characters match “${q}”. Try a few letters of a name.`;
+    if (!q) return 'No characters match these filters.';
+    return `No characters match “${q}” with these filters. Try a few letters of a name.`;
   }
   const noun = count === 1 ? 'character matches' : 'characters match';
-  return `${count} ${noun} “${q}”`;
+  if (q && filtered) return `${count} ${noun} “${q}” with these filters`;
+  if (q) return `${count} ${noun} “${q}”`;
+  return `${count} ${noun} these filters`;
+}
+
+function craftLinks(names, urls) {
+  return (names || []).map((name, index) => ({
+    name,
+    url: urls && isUrl(urls[index]) ? filmKey(urls[index]) : '',
+  }));
+}
+
+function presentHomeworld(person) {
+  const raw = person.homeworld;
+  const url = isUrl(person.homeworldUrl)
+    ? filmKey(person.homeworldUrl)
+    : (isUrl(raw) ? filmKey(raw) : '');
+  return Object.assign(presentValue(isUrl(raw) ? 'unknown' : raw), { url });
 }
 
 function presentProfile(person, films) {
@@ -78,7 +198,7 @@ function presentProfile(person, films) {
     name: person.name,
     monogram: monogram(person.name),
     species: presentSpecies(person.species),
-    homeworld: presentValue(person.homeworld),
+    homeworld: presentHomeworld(person),
     fields: PROFILE_FIELDS.map((field) => {
       const value = presentValue(person[field.prop]);
       return {
@@ -92,6 +212,8 @@ function presentProfile(person, films) {
     films: filmStrip(person, films),
     starships: (person.starships || []).slice(),
     vehicles: (person.vehicles || []).slice(),
+    starshipLinks: craftLinks(person.starships, person.starshipUrls),
+    vehicleLinks: craftLinks(person.vehicles, person.vehicleUrls),
   };
 }
 
@@ -104,31 +226,35 @@ function chooseSelected(people, selectedName) {
   return people.find((person) => person.name === 'Luke Skywalker') || people[0];
 }
 
-function reduceState(catalog, query, selectedName) {
+function reduceState(catalog, query, selectedName, filters) {
   const phase = catalog && catalog.phase ? catalog.phase : 'idle';
   const text = query || '';
-  if (phase === 'loading') {
-    return { phase, query: text, people: [], profile: null, statusText: '', noMatch: false };
-  }
-  if (phase === 'error') {
-    return { phase, query: text, people: [], profile: null, statusText: '', noMatch: false };
-  }
-  if (phase !== 'ready') {
-    return { phase: 'idle', query: text, people: [], profile: null, statusText: '', noMatch: false };
+  const active = presentFilters(filters);
+  if (phase === 'loading' || phase === 'error' || phase !== 'ready') {
+    return {
+      phase: phase === 'loading' || phase === 'error' ? phase : 'idle',
+      query: text,
+      filters: active,
+      people: [],
+      profile: null,
+      statusText: '',
+      noMatch: false,
+    };
   }
 
   const all = catalog.people || [];
-  const visible = filterPeople(all, text);
+  const visible = filterPeople(all, text, active);
   const selected = chooseSelected(all, selectedName);
   const q = String(text).trim();
   return {
     phase: 'ready',
     query: text,
-    noMatch: q !== '' && visible.length === 0,
-    statusText: statusText(text, visible.length),
+    filters: active,
+    noMatch: visible.length === 0 && (q !== '' || active.length > 0),
+    statusText: statusText(text, visible.length, active),
     people: visible.map((person) => ({
       name: person.name,
-      homeworld: person.homeworld,
+      homeworld: isUrl(person.homeworld) ? 'unknown' : person.homeworld,
       monogram: monogram(person.name),
       selected: !!(selected && person.name === selected.name),
     })),
@@ -137,10 +263,14 @@ function reduceState(catalog, query, selectedName) {
 }
 
 function model(actions, catalog$) {
-  const query$ = actions.query$.startWith('');
-  const selected$ = actions.selectName$.startWith(null);
-  return xs.combine(catalog$, query$, selected$).map(([catalog, query, selectedName]) => (
-    reduceState(catalog, query, selectedName)
+  const query$ = (actions.query$ || xs.never()).startWith('');
+  const selected$ = (actions.selectName$ || xs.never()).startWith(null);
+  const filters$ = xs.merge(
+    (actions.addFilter$ || xs.never()).map((filter) => ({ op: 'add', filter })),
+    (actions.removeFilter$ || xs.never()).map((id) => ({ op: 'remove', id })),
+  ).fold(updateFilters, []);
+  return xs.combine(catalog$, query$, selected$, filters$).map(([catalog, query, selectedName, filters]) => (
+    reduceState(catalog, query, selectedName, filters)
   ));
 }
 

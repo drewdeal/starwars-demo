@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="dark">
-  <title>Film strip prototype — Episodes I through VI</title>
+  <title>REJECTED — Film strip prototype — Episodes I through VI</title>
   <style>
     :root {
       --bg: #0b1016;
@@ -76,6 +76,34 @@
       max-width: 1120px;
       margin: 0 auto;
       min-width: 0;
+    }
+
+    .rejected {
+      margin: 0 0 12px;
+      padding: 14px 16px;
+      background: var(--amber);
+      color: #1a1408;
+      border: 3px solid #1a1408;
+      border-radius: 8px;
+    }
+
+    .rejected-label {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      line-height: 1.2;
+    }
+
+    .rejected p {
+      margin: 6px 0 0;
+      font-size: 1rem;
+      font-weight: 650;
+    }
+
+    .rejected a {
+      color: #1a1408;
+      font-weight: 800;
     }
 
     .crumb {
@@ -344,6 +372,10 @@
 <body>
   <a class="skip" href="#film-strip">Skip to film strip</a>
   <div class="page">
+    <aside class="rejected" role="note">
+      <p class="rejected-label">REJECTED</p>
+      <p>The working SPA already shows film appearances on character selection; see <a href="https://github.com/drewdeal/starwars-demo/issues/7">#7</a>.</p>
+    </aside>
     <p class="crumb"><a href="../index.html">Profile and search prototype</a></p>
     <header>
       <p class="eyebrow">Star Wars · Step 3</p>

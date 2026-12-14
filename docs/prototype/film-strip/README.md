@@ -1,6 +1,8 @@
-# Prototype: 6-film strip
+# REJECTED — Prototype: 6-film strip
 
-**VSM Step 3 — Rapid Prototyping (`vsm:3-prototype`).** Disposable plain HTML for [Issue #7](https://github.com/drewdeal/starwars-demo/issues/7). It is not the Cycle.js app, and it does not change the locked Gherkin.
+REJECTED. The working SPA already shows film appearances on character selection; see [#7](https://github.com/drewdeal/starwars-demo/issues/7).
+
+**VSM Step 3 — Rapid Prototyping (`vsm:3-prototype`).** Disposable plain HTML for [Issue #7](https://github.com/drewdeal/starwars-demo/issues/7). It is not the Cycle.js app, and it does not change the locked Gherkin. Kept for the record.
 
 Open [index.html](index.html). No build and no install. Sample data is inline. Live mode calls `https://swapi.info/api` from the browser. [`.github/workflows/pages.yml`](../../../.github/workflows/pages.yml) already copies `docs/prototype/` into `/pr-<N>/prototype/`, so this folder is published at `/pr-<N>/prototype/film-strip/` without a workflow change.
 
