@@ -2,6 +2,8 @@
 
 **[Live (pretend prod)](https://drewdeal.github.io/starwars-demo/).** The Step 3 prototype archive is at <https://drewdeal.github.io/starwars-demo/prototype/>.
 
+This ATDD and Human-AI Value Stream exploration started from the [original exercise brief](originalExercise.md).
+
 Star Wars Character Datapad — a Cycle.js FRP single-page app for Morgan, the second-screen fan-collector. Search the six-film `swapi.info` catalog, scan one profile, and see which of Episodes I–VI that character is in, plus the starships and vehicles they pilot.
 
 The behavior contract is the locked Gherkin in `acceptance/`. This repository also keeps the Step 1–4 discovery notes and the approved Step 3 HTML prototype.
@@ -90,7 +92,7 @@ DOM events  →  intent.js  →  model.js  →  view.js  →  virtual DOM
 
 | Choice | Why it is here | Alternative |
 |---|---|---|
-| Cycle.js MVI | State is data. Loading, error, and retry are events on one stream. The view cannot drift from the model. | React or Vue would put the same UI in JSX or templates and need a different test seam. The exercise bar is hyperscript. |
+| Cycle.js MVI | State is data. Loading, error, and retry are events on one stream. The view cannot drift from the model. | React or Vue would put the same UI in JSX or templates and need a different test seam. The [exercise](originalExercise.md) bar is hyperscript. |
 | `h(...)` hyperscript | The approved Step 3 page becomes functions of state. There is no JSX parser in the build. | A JSX toolchain (Babel, SWC, esbuild) would fight the "no transpile step" constraint. String-built HTML is harder to assert in memory. |
 | browserify | One CJS bundle, no dev server required for `dist/`. | Vite or esbuild are faster to rebuild. They are a better later swap once the bundle is a measured problem. The current bundle is about 230 KB. |
 | Client fetch of `swapi.info` | GitHub Pages is static. There is no PHP process on the host. `swapi.info` sends `Access-Control-Allow-Origin: *`, and `?search=` is ignored, so search has to run in the browser anyway. | `@cycle/http` is a larger dependency for six GETs. A same-origin `api.php` proxy is the right production seam once a PHP host exists: allowlist, cache (`no-store` today), and one error shape. `makeSwapiDriver(fetchImpl)` is that seam. Point it at the proxy later; leave intent, model, and view alone. |
