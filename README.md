@@ -2,7 +2,7 @@
 
 **[Live (pretend prod)](https://drewdeal.github.io/starwars-demo/).** The Step 3 prototype archive is at <https://drewdeal.github.io/starwars-demo/prototype/>.
 
-This ATDD and Human-AI Value Stream exploration started from the [original exercise brief](originalExercise.md).
+This ATDD and Human-AI Value Stream exploration started from the [original exercise brief](originalExercise.md), inspired by [this](https://youtu.be/EkH_uoybj8k?si=MG7j0rEEVUTzEpXD) Dave Farley video.
 
 Star Wars Character Datapad — a Cycle.js FRP single-page app for Morgan, the second-screen fan-collector. Search the six-film `swapi.info` catalog, scan one profile, and see which of Episodes I–VI that character is in, plus the starships and vehicles they pilot.
 
