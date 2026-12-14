@@ -113,12 +113,26 @@ function updateFilters(filters, action) {
   return current.concat(next);
 }
 
+function matchesActiveFilters(person, filters) {
+  const groups = new Map();
+  for (const filter of filters || []) {
+    const next = normalizeFilter(filter);
+    if (!next) continue;
+    if (!groups.has(next.type)) groups.set(next.type, []);
+    groups.get(next.type).push(next);
+  }
+  for (const group of groups.values()) {
+    if (!group.some((item) => personMatchesFilter(person, item))) return false;
+  }
+  return true;
+}
+
 function filterPeople(people, query, filters) {
   const needle = String(query || '').trim().toLowerCase();
   const active = Array.isArray(filters) ? filters : [];
   return (people || [])
     .filter((person) => !needle || person.name.toLowerCase().includes(needle))
-    .filter((person) => active.every((filter) => personMatchesFilter(person, filter)))
+    .filter((person) => matchesActiveFilters(person, active))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 

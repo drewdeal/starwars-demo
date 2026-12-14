@@ -160,8 +160,8 @@ test('the tooltip is anchored to the button and the old viewport note is gone', 
   assert.match(css, /bottom:\s*calc\(anchor\(top\)/);
   assert.match(css, /right:\s*anchor\(right\)/);
   assert.match(css, /\.filter-hit:hover\s+\.filter-tip/);
-  assert.match(css, /\.filter-hit:focus\s+\.filter-tip/);
   assert.match(css, /\.filter-hit:focus-visible\s+\.filter-tip/);
+  assert.equal(/\.filter-hit:focus\s+\.filter-tip/.test(css), false);
   assert.match(css, /\[aria-pressed="true"\]/);
   assert.match(viewSource, /toggle filter/);
 });

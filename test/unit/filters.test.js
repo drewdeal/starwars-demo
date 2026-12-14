@@ -232,14 +232,105 @@ test('clicking an active filter toggles it off, and the chip X still removes one
     'Film: A New Hope',
     'Film: The Empire Strikes Back',
   ]);
-  assert.ok(states[2].people.length < 18);
+  assert.ok(states[2].people.length > 18);
   assert.equal(states[2].people.some((person) => person.name === 'Luke Skywalker'), true);
-  assert.equal(states[2].people.some((person) => person.name === 'Yoda'), false);
+  assert.equal(states[2].people.some((person) => person.name === 'Yoda'), true);
   assert.deepEqual(states[3].filters.map((item) => item.label), ['Film: The Empire Strikes Back']);
   assert.equal(states[3].people.some((person) => person.name === 'Yoda'), true);
   assert.equal(states[3].people.some((person) => person.name === 'Luke Skywalker'), true);
   assert.equal(states[4].filters.length, 0);
   assert.equal(states[4].people.length, 82);
+});
+
+test('films OR within the group, then AND with planet and vehicle, so Luke matches the screenshot', () => {
+  const clones = 'https://swapi.info/api/films/5';
+  const sith = 'https://swapi.info/api/films/6';
+  const bike = 'https://swapi.info/api/vehicles/30';
+  const recorded = fixture.people.find((person) => person.name === 'Luke Skywalker');
+  assert.equal(recorded.filmUrls.includes(sith), true);
+  assert.equal(recorded.filmUrls.includes(clones), false);
+  const people = [
+    {
+      name: 'Luke Skywalker',
+      filmUrls: recorded.filmUrls,
+      homeworldUrl: TATOOINE,
+      vehicleUrls: [SPEEDER],
+      starshipUrls: [XWING],
+    },
+    {
+      name: 'Anakin Skywalker',
+      filmUrls: [clones, sith, 'https://swapi.info/api/films/4'],
+      homeworldUrl: TATOOINE,
+      vehicleUrls: [],
+      starshipUrls: [],
+    },
+    {
+      name: 'Leia Organa',
+      filmUrls: [sith, HOPE],
+      homeworldUrl: ALDERAAN,
+      vehicleUrls: [SPEEDER],
+      starshipUrls: [],
+    },
+    {
+      name: 'Han Solo',
+      filmUrls: [HOPE, EMPIRE],
+      homeworldUrl: TATOOINE,
+      vehicleUrls: [SPEEDER],
+      starshipUrls: [FALCON],
+    },
+    {
+      name: 'Boba Fett',
+      filmUrls: [clones],
+      homeworldUrl: 'https://swapi.info/api/planets/10',
+      vehicleUrls: [bike],
+      starshipUrls: [],
+    },
+  ];
+  const screenshot = [
+    film('Attack of the Clones', clones),
+    film('Revenge of the Sith', sith),
+    { type: 'planet', name: 'Tatooine', url: TATOOINE },
+    { type: 'vehicle', name: 'Snowspeeder', url: SPEEDER },
+  ];
+  assert.deepEqual(
+    filterPeople(people, '', screenshot).map((person) => person.name),
+    ['Luke Skywalker'],
+  );
+  const state = reduceState(
+    { phase: 'ready', people, films: fixture.films },
+    '',
+    'Luke Skywalker',
+    screenshot,
+  );
+  assert.equal(state.noMatch, false);
+  assert.equal(state.people.some((person) => person.name === 'Luke Skywalker'), true);
+  assert.notEqual(state.statusText, 'No characters match these filters.');
+  assert.deepEqual(
+    filterPeople(people, 'luke', screenshot).map((person) => person.name),
+    ['Luke Skywalker'],
+  );
+  assert.deepEqual(filterPeople(people, 'leia', screenshot), []);
+  assert.deepEqual(
+    filterPeople(people, '', [
+      { type: 'vehicle', name: 'Snowspeeder', url: SPEEDER },
+      { type: 'vehicle', name: 'Imperial Speeder Bike', url: bike },
+    ]).map((person) => person.name),
+    ['Boba Fett', 'Han Solo', 'Leia Organa', 'Luke Skywalker'],
+  );
+  assert.deepEqual(
+    filterPeople(people, '', [
+      { type: 'starship', name: 'X-wing', url: XWING },
+      { type: 'starship', name: 'Millennium Falcon', url: FALCON },
+    ]).map((person) => person.name),
+    ['Han Solo', 'Luke Skywalker'],
+  );
+  assert.deepEqual(
+    filterPeople(people, '', [
+      { type: 'planet', name: 'Tatooine', url: TATOOINE },
+      { type: 'planet', name: 'Alderaan', url: ALDERAAN },
+    ]).map((person) => person.name),
+    ['Anakin Skywalker', 'Han Solo', 'Leia Organa', 'Luke Skywalker'],
+  );
 });
 
 test('resolveCatalog keeps SWAPI urls beside the display names', () => {

@@ -672,7 +672,6 @@ h3 {
 }
 
 .filter-hit:hover .filter-tip,
-.filter-hit:focus .filter-tip,
 .filter-hit:focus-visible .filter-tip {
   opacity: 1;
 }
