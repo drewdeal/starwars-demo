@@ -1,8 +1,17 @@
 # starwars-demo
 
+**[Live (pretend prod)](https://drewdeal.github.io/starwars-demo/).** The Step 3 prototype archive is at <https://drewdeal.github.io/starwars-demo/prototype/>.
+
 Star Wars Character Datapad — a Cycle.js FRP single-page app for Morgan, the second-screen fan-collector. Search the six-film `swapi.info` catalog, scan one profile, and see which of Episodes I–VI that character is in, plus the starships and vehicles they pilot.
 
 The behavior contract is the locked Gherkin in `acceptance/`. This repository also keeps the Step 1–4 discovery notes and the approved Step 3 HTML prototype.
+
+## Where we left it
+
+What shipped is search, a profile with species and homeworld, films, starships and vehicles, loading, empty, and error states, and cross-filter chips with OR within a type and AND across types, plus `npm start` for local dev and pull-request previews at `/pr-<N>/`. The static film-strip prototype for #7 is kept and marked REJECTED, #8 was superseded by #21, and the learning is to prototype in working software when iterating an existing design. Loose ends, left as-is: the cross-filter Gherkin proposed in #22 was never added under `acceptance/` (Cucumber only runs `acceptance/**/*.feature`, so ATDD does not cover the filters and only the unit tests do); `makeSwapiDriver` is still only a seam, with no `api.php` and no event persistence for Step 7; the Definition of Done is not measured for responsive layout, accessibility, or Lighthouse; the architecture, tests, and next-steps sections below, plus `docs/index.html` and `docs/mvp-features.md`, still describe the earlier app; and six merged `cursor/*` branches plus the stray `vsm:6-deliver` label remain on the remote.
+
+> "Art is never finished, only abandoned"
+> ~ Leonardo da Vinci
 
 ## Quick start
 
