@@ -46,7 +46,7 @@ Start **read-only**. The MVP does not need a database. Keep an **ID-keyed seam**
 
 ## 3. Copyright-safe image options
 
-The exercise brief says: "Actual images or icons of entities are not required. Feel free to use image placeholders where appropriate."
+The [original exercise brief](../../originalExercise.md) says: "Actual images or icons of entities are not required. Feel free to use image placeholders where appropriate."
 
 **Avoid**
 
