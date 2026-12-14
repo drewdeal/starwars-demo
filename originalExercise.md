@@ -4,7 +4,7 @@ This project was created to explore putting [this VSM model](README.md#human-ai-
 
 ## The Exercise
 
-Build a small app for exploring characters from the Star Wars API at <https://swapi.info/>. swapi.info was picked, not assigned, because it is a human-centered fan site with an easy, open API that needs no keys. The exercise is a practice run of the ATDD and Human-AI Value Stream workflow: acceptance tests first, a human owning the acceptance oracle, and AI agents doing the implementation through pull requests that carry previews.
+Build a small app for exploring characters from the Star Wars API at <https://swapi.info/>. swapi.info was picked because it is a human-centered fan site with an easy, open API that needs no keys. The exercise is a practice run of the ATDD and Human-AI Value Stream workflow: acceptance tests first, a human owning the acceptance oracle, and AI agents doing the implementation through pull requests that carry previews.
 
 The app lets a person:
 
